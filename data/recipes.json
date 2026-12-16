@@ -436,6 +436,66 @@
       "addedBy": "John",
       "addedAt": "2026-12-16T23:58:00.425Z",
       "importRequest": "bulk1797465462n9"
+    },
+    {
+      "id": "you-will-love-this-hot-honey-pasta-salad",
+      "title": "You Will Love This Hot Honey Pasta Salad!",
+      "source": {
+        "name": "lifebyleanna.com",
+        "author": "Leanna",
+        "url": "https://lifebyleanna.com/you-will-love-this-hot-honey-pasta-salad/"
+      },
+      "image": "https://lifebyleanna.com/wp-content/uploads/2024/05/Honey6-225x225.jpg",
+      "servings": null,
+      "prepMin": 0,
+      "cookMin": 0,
+      "totalMin": 0,
+      "course": null,
+      "cuisine": null,
+      "difficulty": "Easy",
+      "difficultyDerived": true,
+      "tags": [],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "1/2 cup olive oil",
+            "3 tbsp hot honey",
+            "4 tbsp lemon juice",
+            "1/2 tsp salt",
+            "1/2 tsp pepper",
+            "1/2 tsp garlic powder",
+            "1/2 tsp onion powder",
+            "1/2 tsp Italian seasoning",
+            "Red pepper flakes to taste",
+            "1/2 box rigatoni",
+            "1 pint cherry tomatoes, halved",
+            "1 cup pearline mozzarella cheese",
+            "1 cup croutons",
+            "A good handful of arugula and fresh basil",
+            "Drizzle of olive oil"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Cook the pasta according to package instructions. When al dente, drain, toss with a drizzle of olive oil, and let cool.",
+            "Whisk together all the dressing ingredients in a large bowl. Add the cooled pasta and the rest of the pasta salad ingredients to the bowl.",
+            "Toss until everything is coated in dressing. Taste, adjust seasoning, and serve."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-16T23:58:18.017Z",
+      "importRequest": "bulk1797465489n10"
     }
   ]
 }
