@@ -95,6 +95,61 @@
       },
       "addedBy": "John",
       "addedAt": "2026-12-16T23:30:00Z"
+    },
+    {
+      "id": "cucumber-avocado-salad",
+      "title": "Cucumber Avocado Salad",
+      "source": {
+        "name": "Chef Savvy",
+        "author": null,
+        "url": "https://chefsavvy.com/cucumber-avocado-salad/"
+      },
+      "image": "https://chefsavvy.com/wp-content/uploads/avocado-cucumber-tomato-onion-salad.jpg",
+      "servings": 4,
+      "prepMin": 15,
+      "cookMin": 0,
+      "totalMin": 15,
+      "course": "Salad",
+      "cuisine": "American",
+      "difficulty": "Easy",
+      "difficultyDerived": true,
+      "tags": [
+        "cucumber avocado salad",
+        "summer side dishes"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "1 large english or seedless cucumber",
+            "2 avocados, cubed",
+            "1 tbsp parsley",
+            "1/2 lemon, juiced",
+            "1 tbsp extra virgin olive oil",
+            "6 medium roma tomatoes",
+            "1/2 cup red onion, large dice",
+            "salt and pepper, to taste"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Add cucumber, avocados, parsley, lemon juice, olive oil, tomatoes and red onions to a medium bowl.",
+            "Toss to combine and season with salt and pepper to taste. Serve immediately and enjoy!"
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-16T23:55:47.947Z",
+      "importRequest": "bulk1797465338n3"
     }
   ]
 }
