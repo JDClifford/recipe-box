@@ -16,9 +16,15 @@
       "totalMin": 30,
       "course": "Dinner",
       "cuisine": "Thai-inspired",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "difficultyDerived": true,
-      "tags": ["beef", "rice bowl", "curry", "coconut", "weeknight"],
+      "tags": [
+        "beef",
+        "rice bowl",
+        "curry",
+        "coconut",
+        "weeknight"
+      ],
       "ingredientGroups": [
         {
           "name": "Crispy beef",
@@ -64,8 +70,7 @@
           "steps": [
             "Heat a large skillet over medium-high. Press the beef into an even layer and let it brown without stirring for 3–5 minutes, then break it up and cook until nearly done.",
             "While it browns, whisk together the soy sauce, hoisin, rice vinegar and brown sugar.",
-            "Turn the heat to medium, add the garlic and ginger, and cook about 1 minute.",
-            "Pour in the sauce and toss to coat. Leave it alone for 2–4 minutes so the sauce cooks down and caramelizes on the pan, then take it off the heat."
+            "Turn the heat to medium, stir in the garlic and ginger for about 1 minute, then pour in the sauce and toss to coat. Leave it alone for 2–4 minutes so the sauce cooks down and caramelizes on the pan, then take it off the heat."
           ]
         },
         {
@@ -78,14 +83,16 @@
         {
           "name": "Build the bowls",
           "steps": [
-            "Add a scoop of warm rice to each bowl, ladle the broth around it, and pile the beef and cucumber alongside.",
-            "Top with green onions, chili crunch and a lime wedge. Serve right away."
+            "Add a scoop of warm rice to each bowl, ladle the broth around it, and pile the beef and cucumber alongside. Top with green onions, chili crunch and a lime wedge, and serve right away."
           ]
         }
       ],
       "notes": "For a neat dome of rice, pack it into a lightly oiled small bowl and flip it out into the serving bowl.",
       "favorite": false,
-      "cooked": { "count": 0, "last": null },
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
       "addedBy": "John",
       "addedAt": "2026-12-16T23:30:00Z"
     }

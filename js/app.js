@@ -126,12 +126,17 @@ function renderSync() {
 }
 
 // ---------- search ----------
-function haystack(r) {
-  if (!r._hay) {
-    r._hay = normalizeText([r.title, r.course, r.cuisine, (r.tags || []).join(' '), allIngredients(r).join(' '), r.source?.name].join(' | '));
-    r._ing = normalizeText(allIngredients(r).join(' | '));
+const HAY = new WeakMap();
+function hay(r) {
+  let h = HAY.get(r);
+  if (!h) {
+    h = {
+      all: normalizeText([r.title, r.course, r.cuisine, (r.tags || []).join(' '), allIngredients(r).join(' '), r.source?.name].join(' | ')),
+      ing: normalizeText(allIngredients(r).join(' | '))
+    };
+    HAY.set(r, h);
   }
-  return r._hay;
+  return h;
 }
 function wordMatch(text, term) {
   const t = stem(term);
@@ -142,15 +147,15 @@ function filtered() {
   const f = state.filters;
   const terms = normalizeText(state.q).split(/[\s,]+/).filter(Boolean);
   let list = recipes().filter(r => {
-    const hay = haystack(r);
-    if (!terms.every(t => wordMatch(hay, t))) return false;
+    const h = hay(r);
+    if (!terms.every(t => wordMatch(h.all, t))) return false;
     if (f.diff.length && !f.diff.includes(r.difficulty)) return false;
     if (f.maxTime) { const t = totalMinutes(r); if (!t || t > f.maxTime) return false; }
     if (f.course.length && !f.course.includes(r.course)) return false;
     if (f.cuisine.length && !f.cuisine.includes(r.cuisine)) return false;
     if (f.fav && !r.favorite) return false;
-    if (f.have.length && !f.have.every(i => normalizeText(i).split(/\s+/).every(w => wordMatch(r._ing, w)))) return false;
-    if (f.without.length && f.without.some(i => normalizeText(i).split(/\s+/).every(w => wordMatch(r._ing, w)))) return false;
+    if (f.have.length && !f.have.every(i => normalizeText(i).split(/\s+/).every(w => wordMatch(h.ing, w)))) return false;
+    if (f.without.length && f.without.some(i => normalizeText(i).split(/\s+/).every(w => wordMatch(h.ing, w)))) return false;
     return true;
   });
   const by = {
@@ -169,10 +174,10 @@ function persistFilters() { localStorage.setItem(LS.filters, JSON.stringify(stat
 const distinct = key => [...new Set(recipes().map(r => r[key]).filter(Boolean))].sort();
 
 // ---------- views ----------
-function setTop({ title = '', back = false, right = '', large = false } = {}) {
+function setTop({ title = '', back = false, backLabel = 'Recipes', right = '', large = false } = {}) {
   $('#top').classList.toggle('always', !large);
   $('#top .l').innerHTML = back
-    ? `<button class="back" data-a="back" aria-label="Back">${icon('back')}<span>Recipes</span></button>`
+    ? `<button class="back" data-a="back" aria-label="Back">${icon('back')}<span>${esc(backLabel)}</span></button>`
     : `<button class="ibtn" data-a="settings" aria-label="Settings">${icon('gear')}</button><span id="sync" aria-hidden="true"></span>`;
   $('#ttl').textContent = title;
   $('#top .r').innerHTML = right;
@@ -264,7 +269,7 @@ function emptyState(total) {
   return `<div class="empty">${icon('search', 'i big')}<h3>Nothing matches</h3><p>Try fewer words or clear a filter.</p><button class="btn" data-a="resetAll">Clear search and filters</button></div>`;
 }
 
-function renderRecipe(id) {
+function renderRecipe(id, keep = false) {
   const r = byId(id);
   if (!r) {
     setTop({ back: true });
@@ -344,7 +349,7 @@ function renderRecipe(id) {
         <p class="foot">${r.addedBy ? `Added by ${esc(r.addedBy)} · ` : ''}${r.addedAt ? esc(new Date(r.addedAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })) : ''}</p>
       </div>
     </article>`;
-  window.scrollTo(0, 0);
+  if (!keep) window.scrollTo(0, 0);
   $('#wake')?.addEventListener('change', e => toggleWake(e.target.checked));
 }
 
@@ -392,7 +397,7 @@ function renderEdit(id, prefill = {}) {
   const r = id ? byId(id) : null;
   if (id && !r) { location.hash = ''; return; }
   const v = r || { title: '', source: { url: prefill.url || '' }, servings: '', prepMin: '', cookMin: '', totalMin: '', course: '', cuisine: '', tags: [], difficulty: '', difficultyDerived: true, ingredientGroups: [], stepGroups: [], notes: '', image: '' };
-  setTop({ back: true, title: r ? 'Edit recipe' : 'New recipe', right: `<button class="tbtn" data-a="saveEdit" data-v="${esc(r?.id || '')}">Save</button>` });
+  setTop({ back: true, backLabel: r ? 'Recipe' : 'Recipes', title: r ? 'Edit recipe' : 'New recipe', right: `<button class="tbtn" data-a="saveEdit" data-v="${esc(r?.id || '')}">Save</button>` });
   const field = (name, label, val, attrs = '') => `<label class="f"><span>${label}</span><input name="${name}" value="${esc(val ?? '')}" ${attrs}></label>`;
   $('#view').innerHTML = `
     <form class="edit" id="editForm" autocomplete="off">
@@ -505,6 +510,7 @@ function closeSheet() {
 
 function openFilters() {
   const f = state.filters;
+  const keepTop = $('#sheet.open .sbody')?.scrollTop || 0;
   const multi = (key, opts) => opts.map(o => chip(o, { on: f[key].includes(o), a: 'fToggle', v: `${key}|${o}` })).join('');
   const tokens = key => f[key].map(i => chip(i, { on: true, a: 'fRemove', v: `${key}|${i}`, x: true })).join('');
   sheet(`
@@ -523,6 +529,7 @@ function openFilters() {
       <h4>Other</h4><div class="chips wrap">${chip('Favorites only', { on: f.fav, a: 'fFav' })}</div>
       <button class="btn pri wide" data-a="close">Show ${plural(filtered().length, 'recipe')}</button>
     </div>`, { onClose: () => { persistFilters(); if (!location.hash || location.hash === '#/') renderHome(); } });
+  if (keepTop) $('#sheet .sbody').scrollTop = keepTop;
   for (const key of ['have', 'without']) {
     const inp = $(`#${key}In`);
     const add = () => {
@@ -699,17 +706,17 @@ const actions = {
   ing: (v, el) => { const s = state.checked[currentId()]; s.has(v) ? s.delete(v) : s.add(v); el.classList.toggle('on'); el.setAttribute('aria-pressed', s.has(v)); haptic(); },
   step: (v, el) => {
     const s = state.doneSteps[currentId()]; s.has(v) ? s.delete(v) : s.add(v); haptic();
-    renderRecipe(currentId()); window.scrollTo(0, scrollY);
+    renderRecipe(currentId(), true);
   },
   serv: v => {
     const r = byId(currentId()); const cur = state.servings[r.id] || r.servings;
-    state.servings[r.id] = Math.max(1, cur + Number(v)); const y = scrollY; renderRecipe(r.id); window.scrollTo(0, y);
+    state.servings[r.id] = Math.max(1, cur + Number(v)); renderRecipe(r.id, true);
   },
-  servReset: () => { delete state.servings[currentId()]; const y = scrollY; renderRecipe(currentId()); window.scrollTo(0, y); },
+  servReset: () => { delete state.servings[currentId()]; renderRecipe(currentId(), true); },
   fav: async v => {
     const r = byId(v); const to = !r.favorite;
     const ok = await save(d => { const x = d.recipes.find(y => y.id === v); if (!x) return false; x.favorite = to; }, `${to ? 'Favorite' : 'Unfavorite'} ${r.title}`, to ? 'Added to favorites' : 'Removed from favorites');
-    if (ok) { const y = scrollY; renderRecipe(v); window.scrollTo(0, y); }
+    if (ok) renderRecipe(v, true);
   },
   cooked: async v => {
     const r = byId(v);
@@ -717,7 +724,7 @@ const actions = {
       const x = d.recipes.find(y => y.id === v); if (!x) return false;
       x.cooked = { count: (x.cooked?.count || 0) + 1, last: new Date().toISOString() };
     }, `Made ${r.title}`, 'Nice. Marked as made today');
-    if (ok) { const y = scrollY; renderRecipe(v); window.scrollTo(0, y); }
+    if (ok) renderRecipe(v, true);
   },
   edit: v => { location.hash = `#/edit/${encodeURIComponent(v)}`; },
   saveEdit: v => saveEdit(v),
@@ -763,7 +770,8 @@ function route(soft = false) {
   if (lastRoute === '#/' && h !== '#/') state.homeScroll = scrollY;
   lastRoute = h;
   let m;
-  if ((m = h.match(/^#\/r\/(.+)$/))) renderRecipe(decodeURIComponent(m[1]));
+  if (soft && h === '#/') state.homeScroll = scrollY;
+  if ((m = h.match(/^#\/r\/(.+)$/))) renderRecipe(decodeURIComponent(m[1]), soft);
   else if ((m = h.match(/^#\/edit\/(.+)$/))) renderEdit(decodeURIComponent(m[1]));
   else if (h === '#/new') { renderEdit('', state.prefill || {}); state.prefill = null; }
   else renderHome();
