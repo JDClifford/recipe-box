@@ -274,6 +274,95 @@
       "addedBy": "John",
       "addedAt": "2026-12-16T23:57:00.494Z",
       "importRequest": "bulk1797465408n6"
+    },
+    {
+      "id": "dijon-dill-panko-crusted-salmon",
+      "title": "Dijon Dill Panko Crusted Salmon",
+      "source": {
+        "name": "Nutrient Matters",
+        "author": "nutrientmatters",
+        "url": "https://nutrient-matters.com/recipe/dijon-dill-panko-crusted-salmon/"
+      },
+      "image": "https://i0.wp.com/nutrient-matters.com/wp-content/uploads/2025/08/dijon-dill-salmon.jpg?resize=500%2C500&ssl=1",
+      "servings": null,
+      "prepMin": 10,
+      "cookMin": 9,
+      "totalMin": 19,
+      "course": null,
+      "cuisine": null,
+      "difficulty": "Medium",
+      "difficultyDerived": true,
+      "tags": [
+        "panko crusted salmon",
+        "dill salmon",
+        "salmon recipe",
+        "easy salmon recipe",
+        "airfryer salmon",
+        "air fryer salmon",
+        "air fryer salmon recipe"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "2 salmon portions",
+            "1 tsp garlic powder",
+            "1 tsp smoked paprika",
+            "Salt & pepper",
+            "1 tbsp Dijon mustard",
+            "1 tbsp honey",
+            "1 tbsp fresh dill",
+            "1 large minced garlic clove",
+            "1/4 of a lemon juice",
+            "3-4 tbsp panko breadcrumbs",
+            "Avocado oil spray",
+            "1-2 tbsp Butter",
+            "1/4 of a lemon juice",
+            "Dijon dill mixture",
+            "1-2 tbsp olive oil",
+            "1-2 garlic cloves",
+            "1-1.5 cups green beans",
+            "Salt",
+            "1/2 of a lemon juice",
+            "1 tbsp oil",
+            "1 cup Italian style/risotto rice",
+            "1 chicken bouillon cube",
+            "1.5 cups water"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Pat the salmon fillets dry with a paper towel. Season the top with smoked paprika, garlic powder, salt, and pepper, gently rubbing the seasoning in.",
+            "In a small bowl, mix together Dijon mustard, honey, chopped fresh dill, minced garlic, and lemon juice until well combined.",
+            "Spread about 1 tablespoon of the Dijon mixture evenly over the top of each salmon fillet.",
+            "Sprinkle panko breadcrumbs over the mustard layer and press gently so they stick.",
+            "Lightly spray the tops with avocado oil and a light sprinkle of salt.",
+            "Air fry at 360–375°F for 8–9 minutes, until the salmon is cooked through and the panko is golden and crispy.",
+            "Heat 1 tablespoon of olive oil in a saucepan over medium-high heat.",
+            "Add the rinsed and drained rice along with the bouillon cube, and toast for 30–60 seconds while stirring frequently.",
+            "Pour in 1.5 cups of hot water and bring to a vigorous boil.",
+            "Cover with a lid, reduce heat to low, and simmer for 15 minutes or until the water is absorbed and the rice is tender.",
+            "Fluff the rice with a fork before serving.",
+            "Heat 1–2 tablespoons of olive oil in a pan over medium-high heat.",
+            "Add the green beans and sauté for 1–2 minutes with the lid on.",
+            "Sprinkle generously with salt, then add minced garlic.",
+            "Continue cooking for another 3–4 minutes with the lid on, stirring occasionally, until the beans are tender to your liking.",
+            "Finish with a squeeze of fresh lemon juice."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-16T23:57:36.136Z",
+      "importRequest": "bulk1797465446n8"
     }
   ]
 }
