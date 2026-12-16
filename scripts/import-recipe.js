@@ -146,9 +146,10 @@ async function main() {
   try { parsed = new URL(url); } catch { fail('That is not a valid link.'); }
   if (!/^https?:$/.test(parsed.protocol)) fail('Only web links (http or https) can be imported.');
 
+  const dry = process.env.DRY_RUN === 'true';
   const data = JSON.parse(await readFile(DATA, 'utf8'));
   const clean = u => u.replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase();
-  if (data.recipes.some(r => r.source?.url && clean(r.source.url) === clean(parsed.href))) {
+  if (!dry && data.recipes.some(r => r.source?.url && clean(r.source.url) === clean(parsed.href))) {
     console.log('Already in the recipe box; nothing to do.');
     return;
   }
@@ -186,6 +187,11 @@ async function main() {
   const out = normalize(recipe, res.url || parsed.href, clip(site, 60));
   if (!out) fail('The recipe data on that page has no ingredients or steps.');
 
+  if (dry) {
+    console.log(`Dry run, nothing saved. Read "${out.title}": ${out.difficulty}, ${out.totalMin} min, ` +
+      `${out.ingredientGroups[0]?.items.length || 0} ingredients, ${out.stepGroups.reduce((n, g) => n + g.steps.length, 0)} steps.`);
+    return;
+  }
   let id = slugify(out.title), n = 2;
   while (data.recipes.some(r => r.id === id)) id = `${slugify(out.title)}-${n++}`;
   out.id = id;
