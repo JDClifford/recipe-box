@@ -363,6 +363,79 @@
       "addedBy": "John",
       "addedAt": "2026-12-16T23:57:36.136Z",
       "importRequest": "bulk1797465446n8"
+    },
+    {
+      "id": "napa-cabbage-rolls",
+      "title": "Napa Cabbage Rolls",
+      "source": {
+        "name": "Herman at Home",
+        "author": "Herman Chan",
+        "url": "https://hermanathome.com/napa-cabbage-rolls/"
+      },
+      "image": "https://hermanathome.com/wp-content/uploads/2026/01/Napa-Cabbage-Rolls-Featured.jpg",
+      "servings": 4,
+      "prepMin": 15,
+      "cookMin": 15,
+      "totalMin": 30,
+      "course": "Lunch",
+      "cuisine": "Asian Fusion",
+      "difficulty": "Medium",
+      "difficultyDerived": true,
+      "tags": [
+        "easy",
+        "flavorful",
+        "savory"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "8-10 napa cabbage leaves",
+            "1 Tbsp olive oil",
+            "3/4 pound ground chicken",
+            "2 cloves garlic (minced)",
+            "1 tsp minced ginger",
+            "1 shallot (diced finely)",
+            "3 oz mushrooms (diced finely)",
+            "1/2 carrot (diced finely)",
+            "1.5 Tbsp soy sauce",
+            "2 tsp oyster sauce",
+            "1/2 tsp toasted sesame oil",
+            "1/8 tsp salt (adjust to taste)",
+            "2 tsp cornstarch (+ 3 Tbsp water to make cornstarch slurry)",
+            "2 Tbsp soy sauce",
+            "2 tsp oyster sauce",
+            "1.5 tsp granulated sugar",
+            "2 Tbsp water",
+            "sesame seeds",
+            "chopped green onions",
+            "chili oil"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Bring a large pot of water to a boil. Carefully add the napa cabbage leaves (making sure not to tear or rip the leaves) and cook for about 3-4 minutes until softened. Remove, gently pat dry with paper towel, and set aside.",
+            "Heat a large skillet over medium heat with 1 Tbsp olive oil. Add the ground chicken to the skillet, breaking it up, and cook until browned and no longer pink, about 2-3 mins. Add the garlic, ginger, and shallot and sauté until fragrant, about 1 min. Add the mushrooms and carrot and cook for 2–3 minutes until softened. Stir in soy sauce, oyster sauce, sesame oil, salt, and mix well.",
+            "Stir the corn starch slurry mixture as the starch tends to settle towards the bottom then add it to the filling. Cook for another 30–60 seconds until the mixture thickens slightly and holds together. Turn off the heat and let the filling cool slightly.",
+            "Lay a napa cabbage leaf flat, trim a small portion of the thick stem on the bottom, spoon about 1 Tbsp of filling near the base, then roll it up like a burrito, folding in the sides and rolling tightly. Repeat with remaining leaves and filling.",
+            "Heat another large skillet with a tiny bit of olive oil over medium heat. Add the cabbage rolls and pan-fry for 2–3 minutes per side until lightly golden and warmed through. Cook in batches as needed.",
+            "In a small bowl, mix together all the sweet soy sauce ingredients until the sugar is dissolved.",
+            "Transfer the cabbage rolls to a serving plate, drizzle with the sweet soy sauce, and top with sesame seeds, chopped green onions, and chili oil. Serve immediately."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-16T23:58:00.425Z",
+      "importRequest": "bulk1797465462n9"
     }
   ]
 }
