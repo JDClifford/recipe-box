@@ -496,6 +496,80 @@
       "addedBy": "John",
       "addedAt": "2026-12-16T23:58:18.017Z",
       "importRequest": "bulk1797465489n10"
+    },
+    {
+      "id": "high-protein-beef-burrito-bowls-with-flavorful-brown-rice",
+      "title": "High Protein Beef Burrito Bowls with Flavorful Brown Rice",
+      "source": {
+        "name": "Clean Food Crush | CLEAN eating made EASY & FUN. SIMPLE rea…",
+        "author": "Rachel Maser",
+        "url": "https://cleanfoodcrush.com/beef-burrito-bowls/"
+      },
+      "image": "https://cleanfoodcrush.com/wp-content/uploads/2025/02/Recipe-High-Protein-Beef-Burrito-Bowls-with-Flavorful-Brown-Rice.jpg",
+      "servings": 4,
+      "prepMin": 0,
+      "cookMin": 0,
+      "totalMin": 0,
+      "course": null,
+      "cuisine": null,
+      "difficulty": "Medium",
+      "difficultyDerived": true,
+      "tags": [],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "1 cup brown rice",
+            "1 Tbsp avocado oil (ghee, or beef tallow)",
+            "4 fresh garlic cloves (minced, divided)",
+            "2 cups beef bone broth",
+            "3 Tbsps homemade taco seasoning (divided)",
+            "1-1/2 lbs lean ground beef",
+            "1 large onion (diced)",
+            "1 x15ozs black beans (rinsed and drained)",
+            "1 x 14.5 ozs fire roasted tomatoes with juices",
+            "freshly shredded cheddar cheese",
+            "ripe tomatoes (diced)",
+            "avocado (pitted and diced)",
+            "jalapeños (thinly sliced)"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "For the flavorful brown rice:",
+          "steps": [
+            "Rinse your brown rice well using a fine mesh strainer. Drain excess moisture.",
+            "In a medium pot add the avocado oil (or oil of your choice) and heat over medium heat. Add your brown rice and stir until the rice is evenly coated.",
+            "Cook over medium heat stirring constantly for 3 minutes or so until rice is nicely toasted. Add one minced garlic clove to the rice and continue to cook for 30 seconds while stirring.",
+            "Add in 2 cups beef bone broth, and 1 Tablespoon of your homemade taco seasoning. Stir or whisk until well combined.",
+            "Turn heat to high, cover tightly with a lid, and bring to a boil.",
+            "Once boiling, reduce heat to LOW and simmer for 45 minutes or just until your rice is tender. Cooking time will vary depending on the type of brown rice you have (check packaging). You may need to add an extra splash of bone broth during cooking time."
+          ]
+        },
+        {
+          "name": "For your meat mixture:",
+          "steps": [
+            "Meanwhile, heat a large skillet over medium-high heat and start cooking the beef by crumbling with a spatula.",
+            "Once the beef is no longer pink, drain any excess grease.",
+            "Stir in the diced onion, remaining 2 Tablespoons of taco seasoning, and remaining 3 minced garlic cloves.",
+            "Continue to cook, stirring often, for about 5 minutes.",
+            "Add in your black beans and fire roasted tomatoes with their juice and cook while stirring occasionally for about 5 more minutes.",
+            "To assemble your bowls, divide your rice and meat mixture evenly among 4 single-serving bowls.",
+            "Top your bowls as desired.",
+            "Enjoy!"
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-16T23:58:55.469Z",
+      "importRequest": "bulk1797465517n12"
     }
   ]
 }
