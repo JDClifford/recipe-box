@@ -24,14 +24,10 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: recipe-data
-  cancel-in-progress: false
-
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -47,7 +43,7 @@ jobs:
         run: |
           git config user.name "recipe-box importer"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
+          for i in 1 2 3 4 5 6 7 8; do
             node scripts/import-recipe.js
             if git diff --quiet -- data/recipes.json; then
               echo "No change to save."
@@ -57,7 +53,7 @@ jobs:
             git commit -q -m "Import recipe ($REQUEST_ID)"
             if git push -q; then exit 0; fi
             # Someone saved a change at the same moment: start again from the newest copy.
-            sleep $((i * 2))
+            sleep $((i * 2 + RANDOM % 4))
             git fetch -q origin main
             git reset -q --hard origin/main
           done
