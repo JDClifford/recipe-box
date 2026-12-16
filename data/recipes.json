@@ -212,6 +212,68 @@
       "addedBy": "John",
       "addedAt": "2026-12-16T23:56:39.399Z",
       "importRequest": "bulk1797465371n5"
+    },
+    {
+      "id": "air-fryer-salmon-bites",
+      "title": "Air Fryer Salmon Bites",
+      "source": {
+        "name": "Supergolden Bakes",
+        "author": "Lucy Parissi | Supergolden Bakes",
+        "url": "https://www.supergoldenbakes.com/air-fryer-salmon-bites/"
+      },
+      "image": "https://www.supergoldenbakes.com/wordpress/wp-content/uploads/2023/07/Air_Fryer_Salmon_Bites-1.jpg",
+      "servings": 4,
+      "prepMin": 10,
+      "cookMin": 5,
+      "totalMin": 15,
+      "course": "Main Course",
+      "cuisine": "Asian",
+      "difficulty": "Easy",
+      "difficultyDerived": true,
+      "tags": [
+        "air fryer salmon bites"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "5 salmon filets (, skinless)",
+            "⅓ cup (80g) hoisin sauce",
+            "⅓ cup (80g) soy sauce (, dark)",
+            "2 tbsp sesame oil",
+            "2 tbsp rice vinegar",
+            "2 tsp ginger (, minced (thumb-sized piece fresh ginger))",
+            "2 garlic cloves (, minced)",
+            "2 tbsp honey (or Keto friendly equivalent)",
+            "1 tbsp brown sugar (or Sukrin Gold)",
+            "1 tsp cornstarch ((= cornflour), diluted in a little cold water)",
+            "5 spring onions (, green part only, finely diced)",
+            "1 tbsp toasted sesame seeds (or Furikake seasoning)"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Combine all the marinade ingredients – sesame oil, sesame oil, rice vinegar, soy and hoisin sauce, honey, brown sugar, minced garlic – in a bowl. Transfer roughly half of the marinade into a saucepan.",
+            "Slice the salmon fillets into evenly sized cubes. Add the salmon to the marinade bowl and gently mix together.",
+            "Preheat the air fryer for 2 minutes at 400°F / 200°C. Place a silicone liner into the air fryer basket (makes clean up a lot easier) and spread the salmon cubes over it in a single layer. You will need to cook in batches, depending on the size of your equipment.",
+            "Cook for 4-5 minutes or until the salmon is slightly caramelised at the edges but still juicy and tender within.",
+            "Add cornstarch slurry to the saucepan with the marinade and stir over medium heat for a few minutes until slightly thickened.",
+            "Serve the salmon bites with the sticky sauce, sprinkled with Furikake seasoning or toasted sesame seeds and finely diced spring onions."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-16T23:57:00.494Z",
+      "importRequest": "bulk1797465408n6"
     }
   ]
 }
