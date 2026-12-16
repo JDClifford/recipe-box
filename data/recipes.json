@@ -150,6 +150,68 @@
       "addedBy": "John",
       "addedAt": "2026-12-16T23:55:47.947Z",
       "importRequest": "bulk1797465338n3"
+    },
+    {
+      "id": "creamy-tuscan-salmon",
+      "title": "Creamy Tuscan Salmon",
+      "source": {
+        "name": "Toni's Recipes",
+        "author": null,
+        "url": "https://tonisrecipes.com/tuscan-salmon/"
+      },
+      "image": "https://tonisrecipes.com/wp-content/uploads/2025/01/Creamy-Tuscan-Salmon-1.jpg",
+      "servings": 3,
+      "prepMin": 5,
+      "cookMin": 25,
+      "totalMin": 30,
+      "course": "dinner",
+      "cuisine": "American",
+      "difficulty": "Easy",
+      "difficultyDerived": true,
+      "tags": [
+        "tuscan salmon"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "3 salmon filets ((about 1 pound total))",
+            "1 teaspoon kosher salt",
+            "½ teaspoon freshly ground black pepper",
+            "1 tablespoon extra-virgin olive oil",
+            "½ white onion (diced)",
+            "½ cup sun-dried tomatoes in oil",
+            "½ cup cherry tomatoes",
+            "1 tablespoon minced garlic",
+            "1 cup heavy cream",
+            "½ cup freshly shredded Parmesan cheese",
+            "1 teaspoon paprika",
+            "1 teaspoon Italian seasoning",
+            "1 cup fresh baby spinach",
+            "Salt (to taste)"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Pat the salmon dry with a paper towel. Season both sides with salt and pepper.",
+            "Heat oil in a large skillet over medium-high heat. Once the oil is hot, add the salmon and sear for 3 to 4 minutes per side, until golden brown. (The salmon doesn’t need to be fully cooked at this stage, as it will finish cooking in the sauce later.) Remove the salmon and set aside.",
+            "In the same pan over medium heat, add onions, sun-dried tomatoes, cherry tomatoes, and garlic and cook for 5 minutes, until fragrant and softened.",
+            "Stir in the heavy cream, Parmesan cheese, paprika and Italian seasoning. Reduce heat to low, then stir in the fresh baby spinach and allow the sauce to simmer, until the spinach is wilted. Stir in salt, to taste, if desired. Place the salmon back into the pan and simmer for 5 to 10 minutes until the salmon is cooked through."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-16T23:56:39.399Z",
+      "importRequest": "bulk1797465371n5"
     }
   ]
 }
