@@ -1,0 +1,59 @@
+name: Import recipe
+run-name: Import ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Link to the recipe page
+        required: true
+      added_by:
+        description: Who added it
+        required: false
+        default: ""
+      request_id:
+        description: Id the app uses to follow this run
+        required: false
+        default: manual
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recipe-data
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read the recipe page and save it
+        shell: bash
+        env:
+          RECIPE_URL: ${{ inputs.url }}
+          ADDED_BY: ${{ inputs.added_by }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: |
+          git config user.name "recipe-box importer"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            node scripts/import-recipe.js
+            if git diff --quiet -- data/recipes.json; then
+              echo "No change to save."
+              exit 0
+            fi
+            git add data/recipes.json
+            git commit -q -m "Import recipe ($REQUEST_ID)"
+            if git push -q; then exit 0; fi
+            # Someone saved a change at the same moment: start again from the newest copy.
+            sleep $((i * 2))
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::Couldn't save after several tries."
+          exit 1

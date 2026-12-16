@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "id": "coconut-thai-curry-beef-broth-bowls",
+      "title": "Coconut Thai Curry Beef Broth Bowls",
+      "source": {
+        "name": "Fetty's Food Blog",
+        "author": "Feta Topalu",
+        "url": "https://fettysfoodblog.com/coconut-thai-curry-beef-broth-bowls/"
+      },
+      "image": "https://fettysfoodblog.com/wp-content/uploads/2026/08/Coconut-Thai-Curry-Beef-Broth-Bowls-2.jpg",
+      "servings": 4,
+      "prepMin": 10,
+      "cookMin": 20,
+      "totalMin": 30,
+      "course": "Dinner",
+      "cuisine": "Thai-inspired",
+      "difficulty": "Medium",
+      "difficultyDerived": true,
+      "tags": ["beef", "rice bowl", "curry", "coconut", "weeknight"],
+      "ingredientGroups": [
+        {
+          "name": "Crispy beef",
+          "items": [
+            "2 lb ground beef (93/7)",
+            "1/3 cup soy sauce",
+            "2 tbsp hoisin sauce",
+            "3 tbsp rice vinegar",
+            "2 tbsp brown sugar",
+            "4 cloves garlic, minced",
+            "1 tsp fresh ginger, grated"
+          ]
+        },
+        {
+          "name": "Coconut curry broth",
+          "items": [
+            "1 tbsp avocado oil",
+            "2 cloves garlic, minced",
+            "1 tsp fresh ginger, grated",
+            "2 tbsp red curry paste",
+            "3 cups beef or chicken broth",
+            "1 can (15 oz) coconut milk",
+            "3 tbsp soy sauce",
+            "1 tbsp fresh lime juice",
+            "1 tsp fish sauce",
+            "1 tbsp sesame oil"
+          ]
+        },
+        {
+          "name": "For the bowls",
+          "items": [
+            "Cooked jasmine rice",
+            "Persian cucumber, thinly sliced",
+            "Green onions, thinly sliced",
+            "Lime wedges",
+            "Chili crunch"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "Crispy beef",
+          "steps": [
+            "Heat a large skillet over medium-high. Press the beef into an even layer and let it brown without stirring for 3–5 minutes, then break it up and cook until nearly done.",
+            "While it browns, whisk together the soy sauce, hoisin, rice vinegar and brown sugar.",
+            "Turn the heat to medium, add the garlic and ginger, and cook about 1 minute.",
+            "Pour in the sauce and toss to coat. Leave it alone for 2–4 minutes so the sauce cooks down and caramelizes on the pan, then take it off the heat."
+          ]
+        },
+        {
+          "name": "Coconut curry broth",
+          "steps": [
+            "In a second pan over medium heat, warm the oil and cook the garlic and ginger for 30 seconds. Stir in the curry paste and cook 1 minute more.",
+            "Whisk in the broth, coconut milk, soy sauce, lime juice, fish sauce and sesame oil. Bring to a gentle simmer, then turn off the heat."
+          ]
+        },
+        {
+          "name": "Build the bowls",
+          "steps": [
+            "Add a scoop of warm rice to each bowl, ladle the broth around it, and pile the beef and cucumber alongside.",
+            "Top with green onions, chili crunch and a lime wedge. Serve right away."
+          ]
+        }
+      ],
+      "notes": "For a neat dome of rice, pack it into a lightly oiled small bowl and flip it out into the serving bowl.",
+      "favorite": false,
+      "cooked": { "count": 0, "last": null },
+      "addedBy": "John",
+      "addedAt": "2026-12-16T23:30:00Z"
+    }
+  ]
+}
