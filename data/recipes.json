@@ -570,6 +570,69 @@
       "addedBy": "John",
       "addedAt": "2026-12-16T23:58:55.469Z",
       "importRequest": "bulk1797465517n12"
+    },
+    {
+      "id": "creamy-parmesan-mushroom-and-wild-rice-soup",
+      "title": "Creamy Parmesan, Mushroom, & Wild Rice Soup",
+      "source": {
+        "name": "Must Love Garlic",
+        "author": "Must Love Garlic",
+        "url": "https://must-love-garlic.com/creamy-parmesan-mushroom-wild-rice-soup/"
+      },
+      "image": "https://must-love-garlic.com/wp-content/uploads/2023/10/creamy-parmesan-wild-rice-and-mushroom-soup.jpg",
+      "servings": 4,
+      "prepMin": 0,
+      "cookMin": 0,
+      "totalMin": 70,
+      "course": "Main Course",
+      "cuisine": null,
+      "difficulty": "Medium",
+      "difficultyDerived": true,
+      "tags": [],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "4 tbsp salted butter",
+            "1 cup yellow onion (diced)",
+            "1 cup carrots (sliced)",
+            "8 oz baby bella mushroom (sliced)",
+            "4 garlic cloves (roughly chopped)",
+            "1 tsp Worcestershire sauce",
+            "2 tbsp dry white wine",
+            "6-8 cups chicken or vegetable broth",
+            "1 cup wild rice blend (such as Lundberg)",
+            "2-3 stems fresh thyme",
+            "2-3 leaves fresh sage",
+            "1-2 bay leaves",
+            "1/2 cup heavy cream",
+            "3 tbsp grated Parmesan cheese",
+            "Pinch nutmeg",
+            "Crusty bread (for serving)"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Saute Carrots & Onions-in a large soup pot or dutch oven, melt butter over medium heat. Add sliced carrots and diced yellow onions. Cook, stirring often, about 4 minutes until beginning to soften.",
+            "Add Mushrooms & Garlic- add sliced mushrooms, roughly chopped garlic, and Worcestershire sauce. Lightly sprinkle with salt and pepper and stir to combine. Cook another 4-6 mins until mushrooms are beginning to brown.",
+            "De-Glaze with Wine-pour in white wine and use spatula to scrape the bottom of the pot to release any brown bits.",
+            "Simmer- add 6 cups broth, wild rice, fresh thyme, fresh sage, and bay leaves. Turn heat to high and bring to a boil. Once boiling, cover with a lid, turn heat to medium low, and simmer 45-60 minutes, adding broth as needed, until rice is fully cooked.",
+            "Finish- once cooked, remove herbs and turn heat to low. Stir in grated Parmesan cheese, heavy cream, and pinch of nutmeg. Allow to simmer another minute or two until warmed through. Season with salt and pepper to taste and serve with crusty bread."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-16T23:59:15.083Z",
+      "importRequest": "bulk1797465544n13"
     }
   ]
 }
