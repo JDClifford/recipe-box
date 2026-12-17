@@ -109,26 +109,28 @@
       "prepMin": 15,
       "cookMin": 0,
       "totalMin": 15,
-      "course": "Salad",
+      "course": "Side",
       "cuisine": "American",
       "difficulty": "Easy",
       "difficultyDerived": true,
       "tags": [
-        "cucumber avocado salad",
-        "summer side dishes"
+        "salad",
+        "no-cook",
+        "vegetarian",
+        "summer"
       ],
       "ingredientGroups": [
         {
           "name": "",
           "items": [
-            "1 large english or seedless cucumber",
+            "1 large English cucumber, chopped",
+            "6 medium Roma tomatoes, chopped",
             "2 avocados, cubed",
-            "1 tbsp parsley",
-            "1/2 lemon, juiced",
+            "½ cup red onion, diced",
+            "1 tbsp chopped parsley",
+            "½ lemon, juiced",
             "1 tbsp extra virgin olive oil",
-            "6 medium roma tomatoes",
-            "1/2 cup red onion, large dice",
-            "salt and pepper, to taste"
+            "Salt and pepper"
           ]
         }
       ],
@@ -136,8 +138,8 @@
         {
           "name": "",
           "steps": [
-            "Add cucumber, avocados, parsley, lemon juice, olive oil, tomatoes and red onions to a medium bowl.",
-            "Toss to combine and season with salt and pepper to taste. Serve immediately and enjoy!"
+            "Put the cucumber, tomatoes, avocado, red onion and parsley in a medium bowl.",
+            "Add the lemon juice and olive oil, toss gently, and season with salt and pepper. Serve right away, before the avocado browns."
           ]
         }
       ],
@@ -148,8 +150,7 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-16T23:55:47.947Z",
-      "importRequest": "bulk1797465338n3"
+      "addedAt": "2026-12-17T00:00:56.465Z"
     },
     {
       "id": "creamy-tuscan-salmon",
@@ -164,31 +165,35 @@
       "prepMin": 5,
       "cookMin": 25,
       "totalMin": 30,
-      "course": "dinner",
-      "cuisine": "American",
+      "course": "Dinner",
+      "cuisine": "Italian-inspired",
       "difficulty": "Easy",
       "difficultyDerived": true,
       "tags": [
-        "tuscan salmon"
+        "salmon",
+        "seafood",
+        "one pan",
+        "creamy",
+        "weeknight"
       ],
       "ingredientGroups": [
         {
           "name": "",
           "items": [
-            "3 salmon filets ((about 1 pound total))",
-            "1 teaspoon kosher salt",
-            "½ teaspoon freshly ground black pepper",
-            "1 tablespoon extra-virgin olive oil",
-            "½ white onion (diced)",
+            "3 salmon fillets (about 1 lb total)",
+            "1 tsp kosher salt",
+            "½ tsp black pepper",
+            "1 tbsp extra virgin olive oil",
+            "½ white onion, diced",
             "½ cup sun-dried tomatoes in oil",
             "½ cup cherry tomatoes",
-            "1 tablespoon minced garlic",
+            "1 tbsp minced garlic",
             "1 cup heavy cream",
-            "½ cup freshly shredded Parmesan cheese",
-            "1 teaspoon paprika",
-            "1 teaspoon Italian seasoning",
-            "1 cup fresh baby spinach",
-            "Salt (to taste)"
+            "½ cup freshly shredded Parmesan",
+            "1 tsp paprika",
+            "1 tsp Italian seasoning",
+            "1 cup baby spinach",
+            "Salt to taste"
           ]
         }
       ],
@@ -196,10 +201,11 @@
         {
           "name": "",
           "steps": [
-            "Pat the salmon dry with a paper towel. Season both sides with salt and pepper.",
-            "Heat oil in a large skillet over medium-high heat. Once the oil is hot, add the salmon and sear for 3 to 4 minutes per side, until golden brown. (The salmon doesn’t need to be fully cooked at this stage, as it will finish cooking in the sauce later.) Remove the salmon and set aside.",
-            "In the same pan over medium heat, add onions, sun-dried tomatoes, cherry tomatoes, and garlic and cook for 5 minutes, until fragrant and softened.",
-            "Stir in the heavy cream, Parmesan cheese, paprika and Italian seasoning. Reduce heat to low, then stir in the fresh baby spinach and allow the sauce to simmer, until the spinach is wilted. Stir in salt, to taste, if desired. Place the salmon back into the pan and simmer for 5 to 10 minutes until the salmon is cooked through."
+            "Pat the salmon dry and season both sides with the salt and pepper.",
+            "Heat the oil in a large skillet over medium-high. Sear the salmon 3–4 minutes a side until golden; it will finish in the sauce. Move it to a plate.",
+            "Lower the heat to medium. In the same pan, cook the onion, both tomatoes and garlic about 5 minutes until soft.",
+            "Stir in the cream, Parmesan, paprika and Italian seasoning. Turn the heat to low, add the spinach and let it wilt. Taste for salt.",
+            "Return the salmon to the pan and simmer 5–10 minutes until it is cooked through."
           ]
         }
       ],
@@ -210,15 +216,14 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-16T23:56:39.399Z",
-      "importRequest": "bulk1797465371n5"
+      "addedAt": "2026-12-17T00:00:57.465Z"
     },
     {
       "id": "air-fryer-salmon-bites",
       "title": "Air Fryer Salmon Bites",
       "source": {
         "name": "Supergolden Bakes",
-        "author": "Lucy Parissi | Supergolden Bakes",
+        "author": "Lucy Parissi",
         "url": "https://www.supergoldenbakes.com/air-fryer-salmon-bites/"
       },
       "image": "https://www.supergoldenbakes.com/wordpress/wp-content/uploads/2023/07/Air_Fryer_Salmon_Bites-1.jpg",
@@ -226,29 +231,42 @@
       "prepMin": 10,
       "cookMin": 5,
       "totalMin": 15,
-      "course": "Main Course",
-      "cuisine": "Asian",
+      "course": "Dinner",
+      "cuisine": "Asian-inspired",
       "difficulty": "Easy",
       "difficultyDerived": true,
       "tags": [
-        "air fryer salmon bites"
+        "salmon",
+        "seafood",
+        "air fryer",
+        "quick"
       ],
       "ingredientGroups": [
         {
-          "name": "",
+          "name": "Salmon",
           "items": [
-            "5 salmon filets (, skinless)",
-            "⅓ cup (80g) hoisin sauce",
-            "⅓ cup (80g) soy sauce (, dark)",
+            "5 skinless salmon fillets"
+          ]
+        },
+        {
+          "name": "Marinade and sauce",
+          "items": [
+            "⅓ cup (80 g) hoisin sauce",
+            "⅓ cup (80 g) dark soy sauce",
             "2 tbsp sesame oil",
             "2 tbsp rice vinegar",
-            "2 tsp ginger (, minced (thumb-sized piece fresh ginger))",
-            "2 garlic cloves (, minced)",
-            "2 tbsp honey (or Keto friendly equivalent)",
-            "1 tbsp brown sugar (or Sukrin Gold)",
-            "1 tsp cornstarch ((= cornflour), diluted in a little cold water)",
-            "5 spring onions (, green part only, finely diced)",
-            "1 tbsp toasted sesame seeds (or Furikake seasoning)"
+            "2 tsp fresh ginger, minced",
+            "2 garlic cloves, minced",
+            "2 tbsp honey",
+            "1 tbsp brown sugar",
+            "1 tsp cornstarch, mixed with a little cold water"
+          ]
+        },
+        {
+          "name": "To serve",
+          "items": [
+            "5 green onions, green parts finely sliced",
+            "1 tbsp toasted sesame seeds or furikake"
           ]
         }
       ],
@@ -256,12 +274,12 @@
         {
           "name": "",
           "steps": [
-            "Combine all the marinade ingredients – sesame oil, sesame oil, rice vinegar, soy and hoisin sauce, honey, brown sugar, minced garlic – in a bowl. Transfer roughly half of the marinade into a saucepan.",
-            "Slice the salmon fillets into evenly sized cubes. Add the salmon to the marinade bowl and gently mix together.",
-            "Preheat the air fryer for 2 minutes at 400°F / 200°C. Place a silicone liner into the air fryer basket (makes clean up a lot easier) and spread the salmon cubes over it in a single layer. You will need to cook in batches, depending on the size of your equipment.",
-            "Cook for 4-5 minutes or until the salmon is slightly caramelised at the edges but still juicy and tender within.",
-            "Add cornstarch slurry to the saucepan with the marinade and stir over medium heat for a few minutes until slightly thickened.",
-            "Serve the salmon bites with the sticky sauce, sprinkled with Furikake seasoning or toasted sesame seeds and finely diced spring onions."
+            "Whisk the hoisin, soy sauce, sesame oil, vinegar, ginger, garlic, honey and brown sugar in a bowl. Pour about half into a small saucepan for the sauce.",
+            "Cut the salmon into even cubes and stir them gently into the marinade left in the bowl.",
+            "Preheat the air fryer to 400°F (200°C) for 2 minutes. Spread the salmon in one layer on a liner, working in batches if needed.",
+            "Air fry 4–5 minutes, until the edges caramelize but the middle is still tender.",
+            "Meanwhile, add the cornstarch mixture to the saucepan and stir over medium heat for a few minutes until a little thick.",
+            "Serve the bites with the sauce, sesame seeds or furikake, and green onions."
           ]
         }
       ],
@@ -272,97 +290,107 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-16T23:57:00.494Z",
-      "importRequest": "bulk1797465408n6"
+      "addedAt": "2026-12-17T00:00:58.465Z"
     },
     {
       "id": "dijon-dill-panko-crusted-salmon",
       "title": "Dijon Dill Panko Crusted Salmon",
       "source": {
         "name": "Nutrient Matters",
-        "author": "nutrientmatters",
+        "author": null,
         "url": "https://nutrient-matters.com/recipe/dijon-dill-panko-crusted-salmon/"
       },
       "image": "https://i0.wp.com/nutrient-matters.com/wp-content/uploads/2025/08/dijon-dill-salmon.jpg?resize=500%2C500&ssl=1",
-      "servings": null,
+      "servings": 2,
       "prepMin": 10,
-      "cookMin": 9,
-      "totalMin": 19,
-      "course": null,
+      "cookMin": 20,
+      "totalMin": 30,
+      "course": "Dinner",
       "cuisine": null,
       "difficulty": "Medium",
       "difficultyDerived": true,
       "tags": [
-        "panko crusted salmon",
-        "dill salmon",
-        "salmon recipe",
-        "easy salmon recipe",
-        "airfryer salmon",
-        "air fryer salmon",
-        "air fryer salmon recipe"
+        "salmon",
+        "seafood",
+        "air fryer",
+        "green beans",
+        "rice"
       ],
       "ingredientGroups": [
         {
-          "name": "",
+          "name": "Salmon",
           "items": [
             "2 salmon portions",
             "1 tsp garlic powder",
             "1 tsp smoked paprika",
-            "Salt & pepper",
+            "Salt and pepper",
+            "3–4 tbsp panko breadcrumbs",
+            "Avocado oil spray"
+          ]
+        },
+        {
+          "name": "Dijon dill mixture",
+          "items": [
             "1 tbsp Dijon mustard",
             "1 tbsp honey",
-            "1 tbsp fresh dill",
-            "1 large minced garlic clove",
-            "1/4 of a lemon juice",
-            "3-4 tbsp panko breadcrumbs",
-            "Avocado oil spray",
-            "1-2 tbsp Butter",
-            "1/4 of a lemon juice",
-            "Dijon dill mixture",
-            "1-2 tbsp olive oil",
-            "1-2 garlic cloves",
-            "1-1.5 cups green beans",
-            "Salt",
-            "1/2 of a lemon juice",
+            "1 tbsp fresh dill, chopped",
+            "1 large garlic clove, minced",
+            "Juice of ¼ lemon"
+          ]
+        },
+        {
+          "name": "Rice",
+          "items": [
             "1 tbsp oil",
-            "1 cup Italian style/risotto rice",
+            "1 cup Italian-style or risotto rice, rinsed",
             "1 chicken bouillon cube",
-            "1.5 cups water"
+            "1½ cups hot water"
+          ]
+        },
+        {
+          "name": "Garlic green beans",
+          "items": [
+            "1–2 tbsp olive oil",
+            "1–1½ cups green beans",
+            "1–2 garlic cloves, minced",
+            "Salt",
+            "Juice of ½ lemon"
           ]
         }
       ],
       "stepGroups": [
         {
-          "name": "",
+          "name": "Salmon",
           "steps": [
-            "Pat the salmon fillets dry with a paper towel. Season the top with smoked paprika, garlic powder, salt, and pepper, gently rubbing the seasoning in.",
-            "In a small bowl, mix together Dijon mustard, honey, chopped fresh dill, minced garlic, and lemon juice until well combined.",
-            "Spread about 1 tablespoon of the Dijon mixture evenly over the top of each salmon fillet.",
-            "Sprinkle panko breadcrumbs over the mustard layer and press gently so they stick.",
-            "Lightly spray the tops with avocado oil and a light sprinkle of salt.",
-            "Air fry at 360–375°F for 8–9 minutes, until the salmon is cooked through and the panko is golden and crispy.",
-            "Heat 1 tablespoon of olive oil in a saucepan over medium-high heat.",
-            "Add the rinsed and drained rice along with the bouillon cube, and toast for 30–60 seconds while stirring frequently.",
-            "Pour in 1.5 cups of hot water and bring to a vigorous boil.",
-            "Cover with a lid, reduce heat to low, and simmer for 15 minutes or until the water is absorbed and the rice is tender.",
-            "Fluff the rice with a fork before serving.",
-            "Heat 1–2 tablespoons of olive oil in a pan over medium-high heat.",
-            "Add the green beans and sauté for 1–2 minutes with the lid on.",
-            "Sprinkle generously with salt, then add minced garlic.",
-            "Continue cooking for another 3–4 minutes with the lid on, stirring occasionally, until the beans are tender to your liking.",
-            "Finish with a squeeze of fresh lemon juice."
+            "Pat the salmon dry and rub the tops with the paprika, garlic powder, salt and pepper.",
+            "Stir together the mustard, honey, dill, garlic and lemon juice. Spread about 1 tbsp over each fillet.",
+            "Press the panko onto the mustard layer, mist with avocado oil and add a pinch of salt.",
+            "Air fry at 360–375°F for 8–9 minutes, until cooked through and the crumbs are golden."
+          ]
+        },
+        {
+          "name": "Rice",
+          "steps": [
+            "Heat the oil in a saucepan over medium-high. Toast the rice and bouillon cube for 30–60 seconds, stirring.",
+            "Add the hot water and bring to a hard boil, then cover, turn to low and simmer about 15 minutes until the water is absorbed. Fluff with a fork."
+          ]
+        },
+        {
+          "name": "Garlic green beans",
+          "steps": [
+            "Heat the oil in a pan over medium-high. Add the beans, cover, and cook 1–2 minutes.",
+            "Salt them well, add the garlic, and cook covered 3–4 minutes more, stirring now and then, until tender. Finish with the lemon juice."
           ]
         }
       ],
-      "notes": "",
+      "notes": "The original lists the times for the salmon only; total time here includes the rice.",
       "favorite": false,
       "cooked": {
         "count": 0,
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-16T23:57:36.136Z",
-      "importRequest": "bulk1797465446n8"
+      "addedAt": "2026-12-17T00:00:59.465Z"
     },
     {
       "id": "napa-cabbage-rolls",
@@ -377,39 +405,49 @@
       "prepMin": 15,
       "cookMin": 15,
       "totalMin": 30,
-      "course": "Lunch",
-      "cuisine": "Asian Fusion",
-      "difficulty": "Medium",
+      "course": "Dinner",
+      "cuisine": "Asian-inspired",
+      "difficulty": "Easy",
       "difficultyDerived": true,
       "tags": [
-        "easy",
-        "flavorful",
-        "savory"
+        "chicken",
+        "cabbage",
+        "ground chicken"
       ],
       "ingredientGroups": [
         {
-          "name": "",
+          "name": "Rolls",
           "items": [
-            "8-10 napa cabbage leaves",
-            "1 Tbsp olive oil",
-            "3/4 pound ground chicken",
-            "2 cloves garlic (minced)",
+            "8–10 napa cabbage leaves",
+            "1 tbsp olive oil, plus a little for frying",
+            "¾ lb ground chicken",
+            "2 garlic cloves, minced",
             "1 tsp minced ginger",
-            "1 shallot (diced finely)",
-            "3 oz mushrooms (diced finely)",
-            "1/2 carrot (diced finely)",
-            "1.5 Tbsp soy sauce",
+            "1 shallot, finely diced",
+            "3 oz mushrooms, finely diced",
+            "½ carrot, finely diced",
+            "1½ tbsp soy sauce",
             "2 tsp oyster sauce",
-            "1/2 tsp toasted sesame oil",
-            "1/8 tsp salt (adjust to taste)",
-            "2 tsp cornstarch (+ 3 Tbsp water to make cornstarch slurry)",
-            "2 Tbsp soy sauce",
+            "½ tsp toasted sesame oil",
+            "⅛ tsp salt",
+            "2 tsp cornstarch mixed with 3 tbsp water"
+          ]
+        },
+        {
+          "name": "Sweet soy sauce",
+          "items": [
+            "2 tbsp soy sauce",
             "2 tsp oyster sauce",
-            "1.5 tsp granulated sugar",
-            "2 Tbsp water",
-            "sesame seeds",
-            "chopped green onions",
-            "chili oil"
+            "1½ tsp sugar",
+            "2 tbsp water"
+          ]
+        },
+        {
+          "name": "To serve",
+          "items": [
+            "Sesame seeds",
+            "Chopped green onions",
+            "Chili oil"
           ]
         }
       ],
@@ -417,13 +455,12 @@
         {
           "name": "",
           "steps": [
-            "Bring a large pot of water to a boil. Carefully add the napa cabbage leaves (making sure not to tear or rip the leaves) and cook for about 3-4 minutes until softened. Remove, gently pat dry with paper towel, and set aside.",
-            "Heat a large skillet over medium heat with 1 Tbsp olive oil. Add the ground chicken to the skillet, breaking it up, and cook until browned and no longer pink, about 2-3 mins. Add the garlic, ginger, and shallot and sauté until fragrant, about 1 min. Add the mushrooms and carrot and cook for 2–3 minutes until softened. Stir in soy sauce, oyster sauce, sesame oil, salt, and mix well.",
-            "Stir the corn starch slurry mixture as the starch tends to settle towards the bottom then add it to the filling. Cook for another 30–60 seconds until the mixture thickens slightly and holds together. Turn off the heat and let the filling cool slightly.",
-            "Lay a napa cabbage leaf flat, trim a small portion of the thick stem on the bottom, spoon about 1 Tbsp of filling near the base, then roll it up like a burrito, folding in the sides and rolling tightly. Repeat with remaining leaves and filling.",
-            "Heat another large skillet with a tiny bit of olive oil over medium heat. Add the cabbage rolls and pan-fry for 2–3 minutes per side until lightly golden and warmed through. Cook in batches as needed.",
-            "In a small bowl, mix together all the sweet soy sauce ingredients until the sugar is dissolved.",
-            "Transfer the cabbage rolls to a serving plate, drizzle with the sweet soy sauce, and top with sesame seeds, chopped green onions, and chili oil. Serve immediately."
+            "Boil the cabbage leaves 3–4 minutes until soft, taking care not to tear them. Pat dry and set aside.",
+            "Heat 1 tbsp oil in a large skillet over medium. Brown the chicken, breaking it up, 2–3 minutes. Add the garlic, ginger and shallot for a minute, then the mushrooms and carrot for 2–3 minutes. Stir in the soy sauce, oyster sauce, sesame oil and salt.",
+            "Stir the cornstarch mixture, add it, and cook 30–60 seconds until the filling holds together. Let it cool a little.",
+            "Trim the thick end of each leaf, spoon about 1 tbsp of filling near the base, fold in the sides and roll up tightly.",
+            "Pan-fry the rolls in a little oil over medium, 2–3 minutes a side, until lightly golden. Work in batches.",
+            "Mix the sweet soy sauce until the sugar dissolves. Drizzle it over the rolls and top with sesame seeds, green onions and chili oil."
           ]
         }
       ],
@@ -434,46 +471,55 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-16T23:58:00.425Z",
-      "importRequest": "bulk1797465462n9"
+      "addedAt": "2026-12-17T00:01:00.465Z"
     },
     {
-      "id": "you-will-love-this-hot-honey-pasta-salad",
-      "title": "You Will Love This Hot Honey Pasta Salad!",
+      "id": "hot-honey-pasta-salad",
+      "title": "Hot Honey Pasta Salad",
       "source": {
-        "name": "lifebyleanna.com",
+        "name": "Life by Leanna",
         "author": "Leanna",
         "url": "https://lifebyleanna.com/you-will-love-this-hot-honey-pasta-salad/"
       },
       "image": "https://lifebyleanna.com/wp-content/uploads/2024/05/Honey6-225x225.jpg",
-      "servings": null,
-      "prepMin": 0,
-      "cookMin": 0,
-      "totalMin": 0,
-      "course": null,
-      "cuisine": null,
+      "servings": 6,
+      "prepMin": 10,
+      "cookMin": 15,
+      "totalMin": 25,
+      "course": "Side",
+      "cuisine": "Italian-inspired",
       "difficulty": "Easy",
       "difficultyDerived": true,
-      "tags": [],
+      "tags": [
+        "pasta",
+        "salad",
+        "vegetarian",
+        "make ahead"
+      ],
       "ingredientGroups": [
         {
-          "name": "",
+          "name": "Dressing",
           "items": [
-            "1/2 cup olive oil",
+            "½ cup olive oil",
             "3 tbsp hot honey",
             "4 tbsp lemon juice",
-            "1/2 tsp salt",
-            "1/2 tsp pepper",
-            "1/2 tsp garlic powder",
-            "1/2 tsp onion powder",
-            "1/2 tsp Italian seasoning",
-            "Red pepper flakes to taste",
-            "1/2 box rigatoni",
+            "½ tsp salt",
+            "½ tsp pepper",
+            "½ tsp garlic powder",
+            "½ tsp onion powder",
+            "½ tsp Italian seasoning",
+            "Red pepper flakes to taste"
+          ]
+        },
+        {
+          "name": "Salad",
+          "items": [
+            "½ box rigatoni",
+            "Drizzle of olive oil",
             "1 pint cherry tomatoes, halved",
-            "1 cup pearline mozzarella cheese",
+            "1 cup pearl mozzarella",
             "1 cup croutons",
-            "A good handful of arugula and fresh basil",
-            "Drizzle of olive oil"
+            "A handful of arugula and fresh basil"
           ]
         }
       ],
@@ -481,134 +527,153 @@
         {
           "name": "",
           "steps": [
-            "Cook the pasta according to package instructions. When al dente, drain, toss with a drizzle of olive oil, and let cool.",
-            "Whisk together all the dressing ingredients in a large bowl. Add the cooled pasta and the rest of the pasta salad ingredients to the bowl.",
-            "Toss until everything is coated in dressing. Taste, adjust seasoning, and serve."
+            "Cook the rigatoni until al dente, drain, toss with a little olive oil and let it cool.",
+            "Whisk the dressing in a large bowl.",
+            "Add the pasta, tomatoes, mozzarella, croutons, arugula and basil. Toss to coat, taste, and adjust the seasoning."
           ]
         }
       ],
-      "notes": "",
+      "notes": "The source lists no times or servings; these are my estimates.",
       "favorite": false,
       "cooked": {
         "count": 0,
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-16T23:58:18.017Z",
-      "importRequest": "bulk1797465489n10"
+      "addedAt": "2026-12-17T00:01:01.465Z"
     },
     {
-      "id": "high-protein-beef-burrito-bowls-with-flavorful-brown-rice",
-      "title": "High Protein Beef Burrito Bowls with Flavorful Brown Rice",
+      "id": "beef-burrito-bowls",
+      "title": "High Protein Beef Burrito Bowls",
       "source": {
-        "name": "Clean Food Crush | CLEAN eating made EASY & FUN. SIMPLE rea…",
+        "name": "Clean Food Crush",
         "author": "Rachel Maser",
         "url": "https://cleanfoodcrush.com/beef-burrito-bowls/"
       },
       "image": "https://cleanfoodcrush.com/wp-content/uploads/2025/02/Recipe-High-Protein-Beef-Burrito-Bowls-with-Flavorful-Brown-Rice.jpg",
       "servings": 4,
-      "prepMin": 0,
-      "cookMin": 0,
-      "totalMin": 0,
-      "course": null,
-      "cuisine": null,
+      "prepMin": 10,
+      "cookMin": 50,
+      "totalMin": 60,
+      "course": "Dinner",
+      "cuisine": "Mexican-inspired",
       "difficulty": "Medium",
       "difficultyDerived": true,
-      "tags": [],
+      "tags": [
+        "beef",
+        "rice bowl",
+        "high protein",
+        "beans"
+      ],
       "ingredientGroups": [
         {
-          "name": "",
+          "name": "Brown rice",
           "items": [
             "1 cup brown rice",
-            "1 Tbsp avocado oil (ghee, or beef tallow)",
-            "4 fresh garlic cloves (minced, divided)",
+            "1 tbsp avocado oil",
+            "1 garlic clove, minced",
             "2 cups beef bone broth",
-            "3 Tbsps homemade taco seasoning (divided)",
-            "1-1/2 lbs lean ground beef",
-            "1 large onion (diced)",
-            "1 x15ozs black beans (rinsed and drained)",
-            "1 x 14.5 ozs fire roasted tomatoes with juices",
-            "freshly shredded cheddar cheese",
-            "ripe tomatoes (diced)",
-            "avocado (pitted and diced)",
-            "jalapeños (thinly sliced)"
+            "1 tbsp taco seasoning"
+          ]
+        },
+        {
+          "name": "Beef",
+          "items": [
+            "1½ lb lean ground beef",
+            "1 large onion, diced",
+            "3 garlic cloves, minced",
+            "2 tbsp taco seasoning",
+            "1 can (15 oz) black beans, rinsed and drained",
+            "1 can (14.5 oz) fire-roasted tomatoes with their juice"
+          ]
+        },
+        {
+          "name": "Toppings",
+          "items": [
+            "Shredded cheddar",
+            "Diced tomatoes",
+            "Diced avocado",
+            "Sliced jalapeños"
           ]
         }
       ],
       "stepGroups": [
         {
-          "name": "For the flavorful brown rice:",
+          "name": "Brown rice",
           "steps": [
-            "Rinse your brown rice well using a fine mesh strainer. Drain excess moisture.",
-            "In a medium pot add the avocado oil (or oil of your choice) and heat over medium heat. Add your brown rice and stir until the rice is evenly coated.",
-            "Cook over medium heat stirring constantly for 3 minutes or so until rice is nicely toasted. Add one minced garlic clove to the rice and continue to cook for 30 seconds while stirring.",
-            "Add in 2 cups beef bone broth, and 1 Tablespoon of your homemade taco seasoning. Stir or whisk until well combined.",
-            "Turn heat to high, cover tightly with a lid, and bring to a boil.",
-            "Once boiling, reduce heat to LOW and simmer for 45 minutes or just until your rice is tender. Cooking time will vary depending on the type of brown rice you have (check packaging). You may need to add an extra splash of bone broth during cooking time."
+            "Rinse and drain the rice. Warm the oil in a medium pot over medium, add the rice and stir about 3 minutes until toasted. Add the garlic for 30 seconds.",
+            "Stir in the broth and taco seasoning, cover, and bring to a boil over high.",
+            "Turn to low and simmer about 45 minutes until tender, adding a splash of broth if it dries out."
           ]
         },
         {
-          "name": "For your meat mixture:",
+          "name": "Beef",
           "steps": [
-            "Meanwhile, heat a large skillet over medium-high heat and start cooking the beef by crumbling with a spatula.",
-            "Once the beef is no longer pink, drain any excess grease.",
-            "Stir in the diced onion, remaining 2 Tablespoons of taco seasoning, and remaining 3 minced garlic cloves.",
-            "Continue to cook, stirring often, for about 5 minutes.",
-            "Add in your black beans and fire roasted tomatoes with their juice and cook while stirring occasionally for about 5 more minutes.",
-            "To assemble your bowls, divide your rice and meat mixture evenly among 4 single-serving bowls.",
-            "Top your bowls as desired.",
-            "Enjoy!"
+            "While the rice cooks, brown the beef in a large skillet over medium-high, breaking it up. Drain the fat.",
+            "Add the onion, garlic and taco seasoning and cook about 5 minutes, stirring often.",
+            "Add the beans and tomatoes and cook about 5 minutes more."
+          ]
+        },
+        {
+          "name": "Bowls",
+          "steps": [
+            "Divide the rice and beef among 4 bowls and add your toppings."
           ]
         }
       ],
-      "notes": "",
+      "notes": "The source lists no times; these are my estimates, mostly the rice.",
       "favorite": false,
       "cooked": {
         "count": 0,
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-16T23:58:55.469Z",
-      "importRequest": "bulk1797465517n12"
+      "addedAt": "2026-12-17T00:01:02.465Z"
     },
     {
-      "id": "creamy-parmesan-mushroom-and-wild-rice-soup",
-      "title": "Creamy Parmesan, Mushroom, & Wild Rice Soup",
+      "id": "creamy-parmesan-mushroom-wild-rice-soup",
+      "title": "Creamy Parmesan Mushroom Wild Rice Soup",
       "source": {
         "name": "Must Love Garlic",
-        "author": "Must Love Garlic",
+        "author": null,
         "url": "https://must-love-garlic.com/creamy-parmesan-mushroom-wild-rice-soup/"
       },
       "image": "https://must-love-garlic.com/wp-content/uploads/2023/10/creamy-parmesan-wild-rice-and-mushroom-soup.jpg",
       "servings": 4,
-      "prepMin": 0,
-      "cookMin": 0,
+      "prepMin": 10,
+      "cookMin": 60,
       "totalMin": 70,
-      "course": "Main Course",
-      "cuisine": null,
+      "course": "Dinner",
+      "cuisine": "American",
       "difficulty": "Medium",
       "difficultyDerived": true,
-      "tags": [],
+      "tags": [
+        "soup",
+        "mushroom",
+        "wild rice",
+        "vegetarian option",
+        "cozy"
+      ],
       "ingredientGroups": [
         {
           "name": "",
           "items": [
             "4 tbsp salted butter",
-            "1 cup yellow onion (diced)",
-            "1 cup carrots (sliced)",
-            "8 oz baby bella mushroom (sliced)",
-            "4 garlic cloves (roughly chopped)",
+            "1 cup yellow onion, diced",
+            "1 cup carrots, sliced",
+            "8 oz baby bella mushrooms, sliced",
+            "4 garlic cloves, roughly chopped",
             "1 tsp Worcestershire sauce",
             "2 tbsp dry white wine",
-            "6-8 cups chicken or vegetable broth",
-            "1 cup wild rice blend (such as Lundberg)",
-            "2-3 stems fresh thyme",
-            "2-3 leaves fresh sage",
-            "1-2 bay leaves",
-            "1/2 cup heavy cream",
-            "3 tbsp grated Parmesan cheese",
-            "Pinch nutmeg",
-            "Crusty bread (for serving)"
+            "6–8 cups chicken or vegetable broth",
+            "1 cup wild rice blend",
+            "2–3 sprigs fresh thyme",
+            "2–3 fresh sage leaves",
+            "1–2 bay leaves",
+            "½ cup heavy cream",
+            "3 tbsp grated Parmesan",
+            "Pinch of nutmeg",
+            "Crusty bread, to serve"
           ]
         }
       ],
@@ -616,11 +681,11 @@
         {
           "name": "",
           "steps": [
-            "Saute Carrots & Onions-in a large soup pot or dutch oven, melt butter over medium heat. Add sliced carrots and diced yellow onions. Cook, stirring often, about 4 minutes until beginning to soften.",
-            "Add Mushrooms & Garlic- add sliced mushrooms, roughly chopped garlic, and Worcestershire sauce. Lightly sprinkle with salt and pepper and stir to combine. Cook another 4-6 mins until mushrooms are beginning to brown.",
-            "De-Glaze with Wine-pour in white wine and use spatula to scrape the bottom of the pot to release any brown bits.",
-            "Simmer- add 6 cups broth, wild rice, fresh thyme, fresh sage, and bay leaves. Turn heat to high and bring to a boil. Once boiling, cover with a lid, turn heat to medium low, and simmer 45-60 minutes, adding broth as needed, until rice is fully cooked.",
-            "Finish- once cooked, remove herbs and turn heat to low. Stir in grated Parmesan cheese, heavy cream, and pinch of nutmeg. Allow to simmer another minute or two until warmed through. Season with salt and pepper to taste and serve with crusty bread."
+            "Melt the butter in a large pot over medium. Cook the onion and carrots about 4 minutes until they start to soften.",
+            "Add the mushrooms, garlic and Worcestershire with a little salt and pepper. Cook 4–6 minutes until the mushrooms brown.",
+            "Pour in the wine and scrape up the browned bits.",
+            "Add 6 cups of broth, the rice, thyme, sage and bay leaves. Bring to a boil, then cover and simmer on medium-low 45–60 minutes until the rice is done, adding broth as needed.",
+            "Take out the herbs, turn to low, and stir in the Parmesan, cream and nutmeg. Warm a minute or two, season, and serve with crusty bread."
           ]
         }
       ],
@@ -631,8 +696,392 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-16T23:59:15.083Z",
-      "importRequest": "bulk1797465544n13"
+      "addedAt": "2026-12-17T00:01:03.465Z"
+    },
+    {
+      "id": "best-ever-chili",
+      "title": "Best Ever Chili",
+      "source": {
+        "name": "The Recipe Critic",
+        "author": "Alyssa Rivers",
+        "url": "https://therecipecritic.com/chili-recipe/"
+      },
+      "image": "https://therecipecritic.com/wp-content/uploads/2022/05/Best-ever-chili.png",
+      "servings": 8,
+      "prepMin": 15,
+      "cookMin": 30,
+      "totalMin": 45,
+      "course": "Dinner",
+      "cuisine": "American",
+      "difficulty": "Easy",
+      "difficultyDerived": true,
+      "tags": [
+        "beef",
+        "chili",
+        "beans",
+        "one pot"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "2 lb lean ground beef",
+            "1 small onion, diced",
+            "1 green bell pepper, diced",
+            "2 garlic cloves, minced",
+            "2 cups beef broth",
+            "1 can (8 oz) tomato sauce",
+            "1 can (15 oz) diced tomatoes, with juice",
+            "1 can (15 oz) pinto beans, drained",
+            "1 can (15 oz) kidney beans, drained",
+            "3 tbsp chili powder",
+            "1 tbsp oregano",
+            "1 tsp cumin",
+            "1 tsp coriander",
+            "1 tsp salt",
+            "½ tsp pepper",
+            "¼ tsp cayenne"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Brown the beef in a large pot over medium-high, breaking it up, then drain the fat.",
+            "Add the onion, bell pepper and garlic and cook until almost tender.",
+            "Stir in the broth, tomato sauce, diced tomatoes, both beans and all the spices.",
+            "Bring to a boil, then simmer about 30 minutes until thick."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-17T00:01:04.465Z"
+    },
+    {
+      "id": "black-pepper-chicken",
+      "title": "Black Pepper Chicken",
+      "source": {
+        "name": "I Heart Umami",
+        "author": "ChihYu Chiang",
+        "url": "https://iheartumami.com/black-pepper-chicken/"
+      },
+      "image": "https://iheartumami.com/wp-content/uploads/2021/03/Pepper-Chicken-Stir-Fry-Panda-Express-Style-I-Heart-Umami.jpg",
+      "servings": 4,
+      "prepMin": 20,
+      "cookMin": 10,
+      "totalMin": 30,
+      "course": "Dinner",
+      "cuisine": "Chinese-inspired",
+      "difficulty": "Easy",
+      "difficultyDerived": true,
+      "tags": [
+        "chicken",
+        "stir fry",
+        "weeknight"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "Chicken",
+          "items": [
+            "1 lb chicken breast, cut into 1-inch cubes",
+            "2 tsp light soy sauce (or 1 tbsp coconut aminos)",
+            "¼ tsp sugar (skip with coconut aminos)",
+            "1 tsp water",
+            "¼ tsp coarse sea salt",
+            "½ tsp baking soda",
+            "¼ tsp garlic powder",
+            "¼ cup tapioca or potato starch, for coating"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "1 red bell pepper, cut into 1-inch pieces",
+            "6 oz celery (3–4 stalks), sliced on an angle",
+            "1 small yellow onion (3.5 oz), diced",
+            "2 pinches coarse sea salt"
+          ]
+        },
+        {
+          "name": "Black pepper sauce",
+          "items": [
+            "½ tsp freshly ground black pepper, plus more to taste",
+            "½ tsp Sichuan peppercorn powder (optional)",
+            "1½ tbsp peach, apricot or orange jam",
+            "1 tbsp light soy sauce (or 1½ tbsp coconut aminos)",
+            "2½ tbsp chicken or vegetable stock"
+          ]
+        },
+        {
+          "name": "For cooking",
+          "items": [
+            "¼ cup avocado oil, plus 1 tbsp if needed",
+            "Coarse sea salt to taste"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Toss the chicken with the soy sauce, sugar, water, salt, baking soda and garlic powder, and refrigerate while you prep.",
+            "Cut the vegetables and stir the sauce together in a separate bowl.",
+            "Heat the oil in a sauté pan. Just before cooking, toss the chicken in the starch.",
+            "Fry the chicken in batches until golden and set it aside.",
+            "Stir-fry the vegetables with a pinch of salt.",
+            "Add the chicken back with the sauce and toss until coated and cooked through. Serve hot."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-17T00:01:05.465Z"
+    },
+    {
+      "id": "garlic-butter-baked-salmon",
+      "title": "Garlic Butter Baked Salmon",
+      "source": {
+        "name": "Diethood",
+        "author": "Katerina Petrovska",
+        "url": "https://diethood.com/garlic-butter-baked-salmon/"
+      },
+      "image": "https://diethood.com/wp-content/uploads/2018/10/garlic-butter-salmon-5.png",
+      "servings": 4,
+      "prepMin": 10,
+      "cookMin": 20,
+      "totalMin": 30,
+      "course": "Dinner",
+      "cuisine": "American",
+      "difficulty": "Easy",
+      "difficultyDerived": true,
+      "tags": [
+        "salmon",
+        "seafood",
+        "sheet pan",
+        "broccoli"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "Salmon and broccoli",
+          "items": [
+            "4 salmon fillets (6 oz each)",
+            "4–6 cups broccoli florets",
+            "4 garlic cloves, minced"
+          ]
+        },
+        {
+          "name": "Garlic butter",
+          "items": [
+            "6 tbsp unsalted butter, melted",
+            "1 tbsp light brown sugar",
+            "½ tsp dried oregano",
+            "½ tsp dried thyme",
+            "½ tsp dried rosemary",
+            "Salt and pepper",
+            "1 lemon, halved",
+            "Chopped parsley, to garnish"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Heat the oven to 400°F and grease a sheet pan.",
+            "Spread the broccoli and salmon on the pan and rub the garlic over the fish.",
+            "Whisk the melted butter with the brown sugar and herbs, then pour it over everything.",
+            "Squeeze half the lemon over the pan and season with salt and pepper.",
+            "Bake about 15 minutes, until the salmon flakes easily (145°F).",
+            "Top with parsley and serve with slices of the other lemon half."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-17T00:01:06.465Z"
+    },
+    {
+      "id": "classic-shepherds-pie",
+      "title": "Classic Shepherd's Pie",
+      "source": {
+        "name": "The Wholesome Dish",
+        "author": "Amanda Finks",
+        "url": "https://www.thewholesomedish.com/the-best-classic-shepherds-pie/"
+      },
+      "image": "https://www.thewholesomedish.com/wp-content/uploads/2019/02/The-Best-Classic-Shepherds-Pie-550.jpg",
+      "servings": 6,
+      "prepMin": 20,
+      "cookMin": 50,
+      "totalMin": 70,
+      "course": "Dinner",
+      "cuisine": "Irish",
+      "difficulty": "Hard",
+      "difficultyDerived": true,
+      "tags": [
+        "beef",
+        "potatoes",
+        "casserole",
+        "comfort food"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "Filling",
+          "items": [
+            "2 tbsp olive oil",
+            "1 cup yellow onion, chopped",
+            "1 lb lean ground beef or lamb",
+            "2 tsp dried parsley",
+            "1 tsp dried rosemary",
+            "1 tsp dried thyme",
+            "½ tsp salt",
+            "½ tsp black pepper",
+            "1 tbsp Worcestershire sauce",
+            "2 garlic cloves, minced",
+            "2 tbsp flour",
+            "2 tbsp tomato paste",
+            "1 cup beef broth",
+            "1 cup frozen peas and carrots",
+            "½ cup frozen corn"
+          ]
+        },
+        {
+          "name": "Potato topping",
+          "items": [
+            "1½–2 lb russet potatoes (about 2 large), peeled and cubed",
+            "8 tbsp (1 stick) unsalted butter",
+            "⅓ cup half and half",
+            "½ tsp garlic powder",
+            "½ tsp salt",
+            "¼ tsp black pepper",
+            "¼ cup Parmesan"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "Filling",
+          "steps": [
+            "Cook the onion in the oil about 5 minutes, then add the meat and dried herbs, salt and pepper and brown it.",
+            "Stir in the Worcestershire and garlic, then the flour and tomato paste.",
+            "Add the broth and frozen vegetables, bring to a boil and simmer about 5 minutes. Heat the oven to 400°F."
+          ]
+        },
+        {
+          "name": "Potatoes",
+          "steps": [
+            "Boil the potatoes until fork-tender, drain, and let them steam dry for a minute.",
+            "Mash with the butter, half and half, garlic powder, salt and pepper, then stir in the Parmesan."
+          ]
+        },
+        {
+          "name": "Bake",
+          "steps": [
+            "Spread the filling in a baking dish, top with the potatoes, and bake uncovered 25–30 minutes.",
+            "Let it rest 15 minutes before serving."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-17T00:01:07.465Z"
+    },
+    {
+      "id": "honey-garlic-chicken-thighs",
+      "title": "Honey Garlic Chicken Thighs",
+      "source": {
+        "name": "I Heart Umami",
+        "author": "ChihYu Chiang",
+        "url": "https://iheartumami.com/honey-garlic-chicken-thighs/"
+      },
+      "image": "https://iheartumami.com/wp-content/uploads/2025/10/Crispy-honey-chicken-thighs-with-garlic.jpg",
+      "servings": 4,
+      "prepMin": 10,
+      "cookMin": 20,
+      "totalMin": 30,
+      "course": "Dinner",
+      "cuisine": "Asian-inspired",
+      "difficulty": "Easy",
+      "difficultyDerived": true,
+      "tags": [
+        "chicken",
+        "chicken thighs",
+        "air fryer",
+        "crispy"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "Chicken",
+          "items": [
+            "1½ lb boneless skin-on chicken thighs (4 pieces)",
+            "1 tsp coarse sea salt",
+            "Black pepper",
+            "Garlic powder",
+            "4 tbsp starch",
+            "Avocado oil spray",
+            "Lime wedges, to serve"
+          ]
+        },
+        {
+          "name": "Honey garlic butter sauce",
+          "items": [
+            "2 tbsp unsalted butter",
+            "5 large garlic cloves (0.9 oz), finely minced",
+            "½ tbsp light soy sauce",
+            "1–1½ tbsp honey, plus more to serve",
+            "1 tbsp sake",
+            "Pinch of coarse salt",
+            "Small squeeze of lime juice",
+            "⅛ tsp starch"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "Chicken",
+          "steps": [
+            "Pat the thighs dry and score the meat side lightly. Season both sides with salt, pepper and garlic powder, then dust with the starch.",
+            "Cook one way: air fry skin side down at 400°F for 10 minutes, flip, spray and cook 10 more; or pan-fry skin side down in hot cast iron 5–6 minutes, then 4 minutes on the other side; or bake skin up at 425°F for 20 minutes, then broil 3 minutes.",
+            "Rest the chicken on a rack while you make the sauce."
+          ]
+        },
+        {
+          "name": "Sauce and serving",
+          "steps": [
+            "Melt the butter over medium-low and cook the garlic 2–3 minutes. Add the soy sauce, honey, sake and salt, then the lime juice and the starch mixed with a splash of water. Simmer until glossy.",
+            "Slice the chicken, spoon the sauce over, and serve with lime and a drizzle of honey."
+          ]
+        }
+      ],
+      "notes": "",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-17T00:01:08.465Z"
     }
   ]
 }

@@ -24,8 +24,13 @@ function decode(s) {
     .replace(/&([a-z0-9]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m)
     .replace(/\s+/g, ' ')
     .replace(/\s+([.,;:!?)])/g, '$1')
+    .replace(/\(\(([^()]*)\)\)/g, '($1)')
+    .replace(/\(\s*,\s*/g, '(')
+    .replace(/\s*\(\s*\)/g, '')
     .trim();
 }
+// Site and author names often carry a tagline: "Clean Food Crush | Clean eating made easy".
+const firstPart = s => s.split(/\s+[|–—]\s+|\s+-\s+/)[0].trim();
 const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
 
 function isRecipe(node) {
@@ -114,7 +119,7 @@ function normalize(r, url, siteName) {
   const recipe = {
     id: '',
     title: clip(decode(r.name) || 'Untitled recipe', 140),
-    source: { name: siteName, author: clip(textOf(r.author), 80) || null, url },
+    source: { name: siteName, author: clip(firstPart(textOf(r.author)), 80) || null, url },
     image: imageOf(r.image),
     servings: yieldOf(r.recipeYield),
     prepMin, cookMin, totalMin,
@@ -184,7 +189,7 @@ async function main() {
 
   const site = decode((html.match(/<meta[^>]+property=["']og:site_name["'][^>]+content=["']([^"']+)/i) || [])[1] || '')
     || parsed.hostname.replace(/^www\./, '');
-  const out = normalize(recipe, res.url || parsed.href, clip(site, 60));
+  const out = normalize(recipe, res.url || parsed.href, clip(firstPart(site), 60));
   if (!out) fail('The recipe data on that page has no ingredients or steps.');
 
   if (dry) {
