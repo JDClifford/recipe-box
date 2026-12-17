@@ -362,9 +362,12 @@ body.cooking{padding-bottom:0}
 .vdot svg{width:19px;height:19px}
 .vb.listening .vdot{background:var(--ok);color:#fff;animation:mic 1.8s ease-out infinite}
 .vb.paused .vdot,.vb.starting .vdot{background:var(--ok-soft);color:var(--ok)}
-.vb.blocked .vdot,.vb.stopped .vdot,.vb.nomic .vdot{background:var(--warn-soft);color:var(--ink)}
+.vb.blocked .vdot,.vb.stopped .vdot,.vb.nomic .vdot,.vb.nosiri .vdot{background:var(--warn-soft);color:var(--ink)}
 @keyframes mic{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 50%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 .heard{display:block;font-size:13px;font-weight:700;color:var(--ok)}
+.heard.raw{font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb.listening.reading .vdot{animation:none;background:var(--ok-soft);color:var(--ok)}
+.verr{font-size:11px;color:var(--mute)}
 .vbtn{flex:none;height:40px;padding:0 14px;border-radius:20px;background:var(--fill);font-weight:650;font-size:14.5px}
 .vbtn.pri{background:var(--acc);color:var(--acc-ink)}
 .vspk{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-size:14.5px;font-weight:600;color:var(--mute)}

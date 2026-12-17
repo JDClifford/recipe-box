@@ -23,46 +23,83 @@ export function commandFrom(text) {
   return '';
 }
 
+const norm = t => String(t || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const words = t => { const n = norm(t); return n ? n.split(' ') : []; };
+export const standalone = typeof navigator !== 'undefined' &&
+  (navigator.standalone === true || (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches));
+
 /**
- * A listener that keeps restarting itself, because phones end recognition after a pause.
- * status: off | starting | listening | paused | stopped | blocked | nomic | unsupported
+ * A listener that stays on and keeps restarting itself, because phones end recognition after a pause.
+ * It never stops on purpose between commands: on iPhone and iPad a restart that isn't from a tap can fail.
+ * While a step is read aloud it keeps listening but ignores what it hears (deaf), so it can't hear itself.
+ * status: off | starting | listening | paused | stopped | blocked | nosiri | nomic | unsupported
  */
-export function createListener({ onCommand = () => {}, onStatus = () => {} } = {}) {
-  let rec = null, want = false, paused = false, running = false;
-  let fails = 0, startedAt = 0, heardAny = false, lastAct = 0, retry = 0, status = voiceSupported ? 'off' : 'unsupported';
+export function createListener({ onCommand = () => {}, onStatus = () => {}, onHeard = () => {} } = {}) {
+  let rec = null, want = false, paused = false, running = false, deaf = false;
+  let fails = 0, startedAt = 0, heardAny = false, everStarted = false, lastAct = 0, retry = 0, startGuard = 0;
+  let status = voiceSupported ? 'off' : 'unsupported', lastError = '';
+  let cursor = [], seenAt = [], lastResults = null;
   const set = s => { if (s !== status) { status = s; onStatus(s); } };
+
+  // Everything heard so far counts as used, so nothing old fires later.
+  function skipAll() {
+    if (!lastResults) return;
+    for (let i = 0; i < lastResults.length; i++) cursor[i] = words(lastResults[i][0]?.transcript);
+  }
 
   function make() {
     const r = new SR();
-    const used = new Set();
     const lang = navigator.language || 'en-US';
     r.lang = /^en\b/i.test(lang) ? lang : 'en-US';
     r.continuous = true;
     r.interimResults = true;
-    r.maxAlternatives = 3;
-    r.onstart = () => { if (r === rec && want && !paused) set('listening'); };
+    r.maxAlternatives = 1;
+    cursor = []; seenAt = []; lastResults = null;
+    r.onstart = () => {
+      if (r !== rec) return;
+      clearTimeout(startGuard); everStarted = true; lastError = '';
+      if (want && !paused) set('listening');
+    };
     r.onresult = e => {
-      heardAny = true; fails = 0;
+      if (r !== rec) return;
+      heardAny = true; fails = 0; lastResults = e.results;
+      const latest = e.results[e.results.length - 1]?.[0]?.transcript || '';
+      if (latest.trim()) onHeard(latest.trim());
+      if (deaf) { skipAll(); return; }
       for (let i = e.resultIndex; i < e.results.length; i++) {
-        const res = e.results[i];
-        let cmd = '';
-        for (let a = 0; a < res.length && !cmd; a++) cmd = commandFrom(res[a].transcript);
-        if (!cmd || used.has(i)) continue;
-        used.add(i);
-        if (Date.now() - lastAct < 900) continue;
+        // Safari can keep growing one result ("next … next … back"), so only look at the words
+        // after the part already used. If the result was rewritten, compare with what was used.
+        const w = words(e.results[i][0]?.transcript);
+        const used = cursor[i] || [];
+        const gap = Date.now() - (seenAt[i] || 0); seenAt[i] = Date.now();
+        let from = 0;
+        while (from < used.length && from < w.length && used[from] === w[from]) from++;
+        // The same words again after a pause is a new "next", not the old one sent twice.
+        if (from === w.length && w.length === used.length && gap > 1200) from = 0;
+        const fresh = w.slice(from);
+        if (!fresh.length) continue;
+        if (fresh.length > MAX_WORDS) { cursor[i] = w; continue; } // just talking
+        const cmd = commandFrom(fresh.join(' '));
+        if (!cmd) continue; // maybe the first half of "go back": wait for more
+        cursor[i] = w;
+        if (Date.now() - lastAct < 700) continue;
         lastAct = Date.now();
         onCommand(cmd);
-        // Start fresh so the next command isn't stuck to this one.
-        if (running && !paused) try { r.abort(); } catch {}
         break;
       }
     };
     r.onerror = e => {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want = false; set('blocked'); }
-      else if (e.error === 'audio-capture') { want = false; set('nomic'); }
+      if (r !== rec) return;
+      lastError = e.error || '';
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        want = false;
+        // Worked before? Then the phone only refused a restart without a tap.
+        set(everStarted ? 'stopped' : e.error === 'service-not-allowed' ? 'nosiri' : 'blocked');
+      } else if (e.error === 'audio-capture') { want = false; set('nomic'); }
     };
     r.onend = () => {
       if (r !== rec) return; // an older session that was already replaced
+      clearTimeout(startGuard);
       running = false; rec = null;
       if (!want) { if (status === 'listening' || status === 'starting' || status === 'paused') set('off'); return; }
       if (paused) { set('paused'); return; }
@@ -70,7 +107,7 @@ export function createListener({ onCommand = () => {}, onStatus = () => {} } = {
       fails = quick ? fails + 1 : 0;
       if (fails >= 5) { want = false; set('stopped'); return; }
       clearTimeout(retry);
-      retry = setTimeout(begin, quick ? 400 * fails : 120);
+      retry = setTimeout(begin, quick ? 400 * fails : 100);
     };
     return r;
   }
@@ -81,8 +118,16 @@ export function createListener({ onCommand = () => {}, onStatus = () => {} } = {
       rec = make(); heardAny = false; startedAt = Date.now();
       rec.start(); running = true;
       if (status !== 'listening') set('starting');
-    } catch {
-      running = false; rec = null;
+      // If the microphone never answers, say so rather than wait forever.
+      clearTimeout(startGuard);
+      const mine = rec;
+      startGuard = setTimeout(() => {
+        if (rec !== mine || status === 'listening') return;
+        lastError = lastError || 'no-start';
+        want = false; try { mine.abort(); } catch {} running = false; rec = null; set('stopped');
+      }, everStarted ? 6000 : 12000);
+    } catch (err) {
+      running = false; rec = null; lastError = err?.name || 'start-failed';
       fails++;
       if (fails >= 5) { want = false; set('stopped'); return; }
       clearTimeout(retry); retry = setTimeout(begin, 500 * fails);
@@ -92,24 +137,29 @@ export function createListener({ onCommand = () => {}, onStatus = () => {} } = {
   return {
     get status() { return status; },
     get on() { return want; },
-    /** Call from a tap the first time, so the browser can ask for the microphone. */
+    get error() { return lastError; },
+    /** Call from a tap, so the browser can ask for the microphone. */
     start() {
       if (!voiceSupported) { set('unsupported'); return; }
       want = true; paused = false; fails = 0;
-      if (running) { set('listening'); return; }
+      if (running) { if (everStarted) set('listening'); return; }
+      everStarted = false; // a refusal right after this tap means the microphone really is blocked
       begin();
     },
     stop() {
-      want = false; paused = false; clearTimeout(retry);
-      if (rec) try { rec.abort(); } catch {}
-      running = false; rec = null;
+      want = false; paused = false; clearTimeout(retry); clearTimeout(startGuard);
+      const r = rec; rec = null; running = false;
+      if (r) try { r.abort(); } catch {}
       if (voiceSupported) set('off');
     },
-    /** Stop listening for a moment, for example while a step is read aloud. */
+    /** While true, keep listening but ignore what's heard (a step is being read aloud). */
+    deafen(on) { deaf = !!on; skipAll(); },
+    /** Let go of the microphone, for example when the app goes to the background. */
     pause() {
       if (!want) return;
-      paused = true; clearTimeout(retry);
-      if (rec) try { rec.abort(); } catch {}
+      paused = true; clearTimeout(retry); clearTimeout(startGuard);
+      const r = rec; rec = null; running = false;
+      if (r) try { r.abort(); } catch {}
       set('paused');
     },
     resume() {

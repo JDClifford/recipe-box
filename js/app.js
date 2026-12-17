@@ -1,13 +1,13 @@
 import {
   deriveDifficulty, allIngredients, allSteps, totalMinutes, formatMinutes, slugify,
   scaleLine, normalizeText, stem, DIFFICULTIES, MEALS, mealsOf, findDurations, formatSeconds
-} from './core.js?v=6';
-import { initTimers, startTimer, setBaseTitle, silenceTimers } from './timers.js?v=6';
-import { voiceSupported, speechSupported, createListener, speak, primeSpeech, hush } from './voice.js?v=6';
+} from './core.js?v=7';
+import { initTimers, startTimer, setBaseTitle, silenceTimers } from './timers.js?v=7';
+import { voiceSupported, speechSupported, standalone, createListener, speak, primeSpeech, hush } from './voice.js?v=7';
 import {
   GH, getKey, setKey, loadRemote, mutate, checkKey, startImport, findImportRun,
   importFailureReason, repoUrl
-} from './github.js?v=6';
+} from './github.js?v=7';
 
 // ---------- state ----------
 const LS = {
@@ -845,11 +845,18 @@ function diffInfo() {
 // ---------- actions ----------
 // ---------- cook mode: one big step at a time, hands-free ----------
 let cookCameFromRecipe = false, pendingRead = false, heard = '', heardT = 0, cookWakeBusy = false;
+let heardRaw = '', heardRawT = 0, heardDraw = 0, reading = false;
 const listener = createListener({
   onCommand: cmd => onVoice(cmd),
   onStatus: st => {
     if (pendingRead && st !== 'starting') { pendingRead = false; readStep(); }
     drawVoice();
+  },
+  // Show what the microphone picks up, so it's easy to tell whether it hears anything at all.
+  onHeard: text => {
+    heardRaw = text.split(/\s+/).slice(-5).join(' ');
+    clearTimeout(heardRawT); heardRawT = setTimeout(() => { heardRaw = ''; drawVoice(); }, 3500);
+    if (!heardDraw) heardDraw = requestAnimationFrame(() => { heardDraw = 0; drawVoice(); });
   }
 });
 const voicePref = () => localStorage.getItem(LS.cookVoice) !== '0';
@@ -879,7 +886,7 @@ function startCook(id) {
 
 function endCook() {
   listener.stop(); hush(); holdCookWake(false);
-  pendingRead = false; heard = ''; state.cook = null;
+  pendingRead = false; heard = ''; heardRaw = ''; reading = false; state.cook = null;
   document.body.classList.remove('cooking');
 }
 
@@ -959,11 +966,14 @@ function readStep(force = false) {
   const el = $('#ckStep'); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
   if (!speechSupported) { if (force) toast('This browser can’t read aloud.'); return; }
   if (!force && !speakOn()) return;
-  const wasOn = listener.on;
-  if (wasOn) listener.pause(); // so it doesn't hear itself
+  // Keep listening while it talks, but ignore what's heard, so it can't hear itself.
+  // (Stopping and restarting the microphone without a tap fails on iPhone and iPad.)
+  listener.deafen(true); reading = true;
   drawVoice();
   speak(`Step ${s.n}. ${s.text}`, latest => {
-    if (latest && wasOn && state.cook && listener.on) listener.resume();
+    if (!latest) return;
+    reading = false;
+    setTimeout(() => { if (!reading) listener.deafen(false); }, 350);
     drawVoice();
   });
 }
@@ -976,32 +986,37 @@ function onVoice(cmd) {
   else if (cmd === 'back') cookPrev();
   else if (cmd === 'repeat') readStep(true);
   else if (cmd === 'stop') {
-    const n = silenceTimers(); hush();
-    if (listener.on) listener.resume();
+    const n = silenceTimers(); hush(); reading = false; listener.deafen(false);
     toast(n ? `Stopped ${plural(n, 'timer')}` : 'Stopped');
   }
   drawVoice();
 }
 
+const home = standalone ? ' Voice can be unreliable from the Home Screen icon. If it keeps stopping, open the site in Safari instead.' : '';
 const VOICE_TEXT = {
-  listening: ['Listening. Say <b>next</b>, <b>back</b> or <b>repeat</b>.', '<button class="vbtn" data-a="cookVoiceOff">Turn off</button>'],
-  starting: ['Turning on the microphone…', ''],
-  paused: ['Reading the step aloud…', ''],
+  listening: ['Listening. Say <b>next</b>, <b>back</b>, <b>repeat</b> or <b>stop</b>.', '<button class="vbtn" data-a="cookVoiceOff">Turn off</button>'],
+  starting: ['Turning on the microphone… If Safari asks, tap Allow.', '<button class="vbtn" data-a="cookVoiceOff">Cancel</button>'],
+  paused: ['Voice is paused.', '<button class="vbtn pri" data-a="cookVoiceOn">Restart voice</button>'],
   off: ['Voice commands are off.', '<button class="vbtn pri" data-a="cookVoiceOn">Turn on voice</button>'],
-  stopped: ['Voice stopped listening.', '<button class="vbtn pri" data-a="cookVoiceOn">Restart voice</button>'],
-  blocked: ['The microphone is blocked for this site. In Safari, tap <b>aA</b>, then Website Settings, and allow it.', '<button class="vbtn pri" data-a="cookVoiceOn">Try again</button>'],
+  stopped: ['Voice stopped listening. Tap to start it again.' + home, '<button class="vbtn pri" data-a="cookVoiceOn">Restart voice</button>'],
+  blocked: ['The microphone is blocked. In Safari, tap <b>aA</b>, then Website Settings, set Microphone to Allow, then try again.', '<button class="vbtn pri" data-a="cookVoiceOn">Try again</button>'],
+  nosiri: ['Speech recognition is turned off on this device. Turn on Siri in Settings, then try again.' + home, '<button class="vbtn pri" data-a="cookVoiceOn">Try again</button>'],
   nomic: ['No microphone was found.', '<button class="vbtn" data-a="cookVoiceOn">Try again</button>'],
-  unsupported: ['Voice commands don’t work in this browser. Tap the buttons or swipe instead.', '']
+  unsupported: [standalone ? 'Voice isn’t available from the Home Screen icon here. Open the site in Safari to use voice, or tap the buttons and swipe.' : 'Voice commands don’t work in this browser. Tap the buttons or swipe instead.', '']
 };
 function drawVoice() {
   const box = $('#ckVoice'); if (!box) return;
-  let st = voiceSupported ? listener.status : 'unsupported';
-  if (st === 'paused' && !(speechSupported && speechSynthesis.speaking)) st = listener.on ? 'starting' : 'off';
-  const [msg, btn] = VOICE_TEXT[st] || VOICE_TEXT.off;
-  const live = st === 'listening' || st === 'paused' || st === 'starting';
+  const st = voiceSupported ? listener.status : 'unsupported';
+  let [msg, btn] = VOICE_TEXT[st] || VOICE_TEXT.off;
+  const live = st === 'listening' || st === 'starting';
+  if (st === 'listening' && reading) msg = 'Reading the step aloud…';
+  let line = '';
+  if (heard) line = `<span class="heard">Heard “${esc(heard)}”</span>`;
+  else if (live && heardRaw && !reading) line = `<span class="heard raw">Hearing “${esc(heardRaw)}”</span>`;
+  const code = !live && st !== 'off' && st !== 'unsupported' && listener.error ? ` <small class="verr">(${esc(listener.error)})</small>` : '';
   const sp = speakOn();
-  box.innerHTML = `<div class="vb ${st}"><span class="vdot">${icon(live ? 'mic' : 'micoff')}</span>
-      <p>${heard ? `<span class="heard">Heard “${esc(heard)}”</span>` : ''}${msg}</p>${btn}</div>
+  box.innerHTML = `<div class="vb ${st}${reading && st === 'listening' ? ' reading' : ''}"><span class="vdot">${icon(live ? 'mic' : 'micoff')}</span>
+      <p>${line}${msg}${code}</p>${btn}</div>
     ${speechSupported ? `<button class="vspk${sp ? ' on' : ''}" data-a="cookSpeak" aria-pressed="${sp}">${icon('speaker')}<span>${sp ? 'Reading aloud' : 'Read aloud'}</span></button>` : ''}`;
 }
 
@@ -1140,7 +1155,7 @@ const actions = {
   cookVoiceOff: () => { localStorage.setItem(LS.cookVoice, '0'); listener.stop(); drawVoice(); },
   cookSpeak: () => {
     const on = !speakOn(); localStorage.setItem(LS.cookSpeak, on ? '1' : '0');
-    if (on) { primeSpeech(); readStep(true); } else { hush(); if (listener.on) listener.resume(); }
+    if (on) { primeSpeech(); readStep(true); } else { hush(); reading = false; listener.deafen(false); }
     drawVoice();
   }
 };

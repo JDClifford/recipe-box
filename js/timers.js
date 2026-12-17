@@ -1,6 +1,6 @@
 // Kitchen timers. They live on this device only and keep counting if the page reloads,
 // because each one stores the moment it ends rather than a running count.
-import { formatClock } from './core.js?v=6';
+import { formatClock } from './core.js?v=7';
 
 const LSK = 'rb.timers';
 const MAX = 8;
