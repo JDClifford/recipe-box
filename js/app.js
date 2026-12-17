@@ -1,16 +1,17 @@
 import {
   deriveDifficulty, allIngredients, allSteps, totalMinutes, formatMinutes, slugify,
   scaleLine, normalizeText, stem, DIFFICULTIES, MEALS, mealsOf, findDurations, formatSeconds
-} from './core.js?v=5';
-import { initTimers, startTimer, setBaseTitle } from './timers.js?v=5';
+} from './core.js?v=6';
+import { initTimers, startTimer, setBaseTitle, silenceTimers } from './timers.js?v=6';
+import { voiceSupported, speechSupported, createListener, speak, primeSpeech, hush } from './voice.js?v=6';
 import {
   GH, getKey, setKey, loadRemote, mutate, checkKey, startImport, findImportRun,
   importFailureReason, repoUrl
-} from './github.js?v=5';
+} from './github.js?v=6';
 
 // ---------- state ----------
 const LS = {
-  data: 'rb.data', name: 'rb.name', filters: 'rb.filters', sort: 'rb.sort', meal: 'rb.meal', theme: 'rb.theme'
+  data: 'rb.data', name: 'rb.name', filters: 'rb.filters', sort: 'rb.sort', meal: 'rb.meal', theme: 'rb.theme', cookVoice: 'rb.cookVoice', cookSpeak: 'rb.cookSpeak'
 };
 const state = {
   data: readJSON(LS.data) || { version: 1, recipes: [] },
@@ -27,7 +28,9 @@ const state = {
   doneSteps: {},     // recipeId -> Set of done step keys
   homeScroll: 0,
   depth: 0,
-  wake: null
+  wake: null,
+  cook: null,        // { id, i } while cook mode is open
+  cookWake: null
 };
 function defaultFilters() {
   return { diff: [], maxTime: 0, course: [], cuisine: [], have: [], without: [], fav: false };
@@ -122,6 +125,12 @@ const ICON = {
   moon: '<path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6z"/>',
   timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M19 6l1.5-1.5"/>',
   history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+  play: '<path d="M7 4.5v15l12-7.5z" style="fill:currentColor;stroke:none"/>',
+  fwd: '<path d="m9 18 6-6-6-6"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+  micoff: '<path d="m2 2 20 20M9 9v2a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.7-1.3M19 11a7 7 0 0 1-1.1 3.8M5 11a7 7 0 0 0 11.2 5.6M12 18v4"/>',
+  speaker: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/>',
   refresh: '<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>'
 };
 const icon = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -410,6 +419,8 @@ function renderRecipe(id, keep = false) {
             <div class="blkhead"><h2>Steps</h2>
               <label class="wake"><input type="checkbox" id="wake"${state.wake ? ' checked' : ''}><span>Keep screen on</span></label>
             </div>
+            ${allSteps(r).length ? `<button class="cookbtn" data-a="cook" data-v="${esc(r.id)}">
+              <span class="cki">${icon('play')}</span><span><b>Start cook mode</b><small>One big step at a time. Say “next”, “back” or “repeat”.</small></span>${icon('fwd', 'i chev')}</button>` : ''}
             ${(r.stepGroups || []).map((g, gi) => `
               ${g.name ? `<h3 class="grp">${esc(g.name)}</h3>` : ''}
               <ol class="steps">${(g.steps || []).map((s, si) => {
@@ -832,6 +843,198 @@ function diffInfo() {
 }
 
 // ---------- actions ----------
+// ---------- cook mode: one big step at a time, hands-free ----------
+let cookCameFromRecipe = false, pendingRead = false, heard = '', heardT = 0, cookWakeBusy = false;
+const listener = createListener({
+  onCommand: cmd => onVoice(cmd),
+  onStatus: st => {
+    if (pendingRead && st !== 'starting') { pendingRead = false; readStep(); }
+    drawVoice();
+  }
+});
+const voicePref = () => localStorage.getItem(LS.cookVoice) !== '0';
+const speakOn = () => speechSupported && localStorage.getItem(LS.cookSpeak) !== '0';
+
+function cookSteps(r) {
+  const out = []; let n = 0;
+  (r?.stepGroups || []).forEach((g, gi) => (g.steps || []).forEach((text, si) =>
+    out.push({ text, group: g.name || '', n: ++n, key: `${gi}.${si}` })));
+  return out;
+}
+function firstOpenStep(r) {
+  const done = state.doneSteps[r.id];
+  const i = cookSteps(r).findIndex(s => !done?.has(s.key));
+  return i < 0 ? 0 : i;
+}
+
+/** Starts from a tap, so the browser can ask for the microphone and let the page talk. */
+function startCook(id) {
+  const r = byId(id); if (!r) return;
+  state.cook = { id, i: firstOpenStep(r), fresh: true };
+  if (speakOn()) primeSpeech();
+  if (voiceSupported && voicePref()) listener.start();
+  cookCameFromRecipe = location.hash.startsWith('#/r/');
+  location.hash = `#/cook/${encodeURIComponent(id)}`;
+}
+
+function endCook() {
+  listener.stop(); hush(); holdCookWake(false);
+  pendingRead = false; heard = ''; state.cook = null;
+  document.body.classList.remove('cooking');
+}
+
+function renderCook(id) {
+  const r = byId(id);
+  if (!r) { renderRecipe(id); return; }
+  const steps = cookSteps(r);
+  if (!steps.length) { location.replace(`#/r/${encodeURIComponent(id)}`); return; }
+  if (!state.cook || state.cook.id !== id) state.cook = { id, i: firstOpenStep(r), fresh: true };
+  state.checked[id] = state.checked[id] || new Set();
+  state.doneSteps[id] = state.doneSteps[id] || new Set();
+  const c = state.cook;
+  c.i = Math.min(Math.max(0, c.i), steps.length - 1);
+  const s = steps[c.i], nx = steps[c.i + 1];
+  $('#view').innerHTML = `
+    <section class="cook" aria-label="Cook mode">
+      <header class="ck-top">
+        <button class="ck-x" data-a="cookExit" aria-label="Leave cook mode">${icon('close')}</button>
+        <div class="ck-title"><b>${esc(r.title)}</b><span>Step ${s.n} of ${steps.length}${s.group ? ` · ${esc(s.group)}` : ''}</span></div>
+        <button class="ck-ib" data-a="cookIngs">${icon('list')}<span>Ingredients</span></button>
+      </header>
+      <div class="ck-bar" aria-hidden="true"><i style="width:${((c.i + 1) / steps.length) * 100}%"></i></div>
+      <div class="ck-main" id="ckMain">
+        <p class="ck-step" id="ckStep" aria-live="polite">${stepWithTimers(s.text, s.n)}</p>
+        <p class="ck-next">${nx ? `<span>Next${nx.group && nx.group !== s.group ? ` · ${esc(nx.group)}` : ''}</span>${esc(nx.text)}` : '<span>Last step</span>Say “next” or tap Done when you’re finished.'}</p>
+      </div>
+      <div class="ck-voice" id="ckVoice"></div>
+      <nav class="ck-nav">
+        <button class="ck-btn" data-a="cookPrev"${c.i === 0 ? ' disabled' : ''}>${icon('back')}<span>Back</span></button>
+        <button class="ck-btn sq" data-a="cookRepeat" aria-label="Read this step aloud">${icon('speaker')}</button>
+        <button class="ck-btn pri" data-a="cookNext">${nx ? `<span>Next</span>${icon('fwd')}` : `${icon('check')}<span>Done</span>`}</button>
+      </nav>
+    </section>`;
+  drawVoice();
+  holdCookWake(true);
+  const main = $('#ckMain'); let sx = 0, sy = 0;
+  main.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  main.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 60) (dx < 0 ? cookNext : cookPrev)();
+  }, { passive: true });
+  if (c.fresh) {
+    c.fresh = false;
+    if (listener.status === 'starting') pendingRead = true; // wait for the microphone question first
+    else readStep();
+  }
+}
+
+function cookGo(delta) {
+  const c = state.cook; if (!c) return;
+  const steps = cookSteps(byId(c.id)); const to = c.i + delta;
+  if (delta > 0 && steps[c.i]) state.doneSteps[c.id]?.add(steps[c.i].key);
+  if (to >= steps.length) { finishCook(); return; }
+  if (to < 0) return;
+  if (delta < 0) state.doneSteps[c.id]?.delete(steps[to].key);
+  c.i = to; haptic();
+  renderCook(c.id);
+  readStep();
+}
+function cookNext() { cookGo(1); }
+function cookPrev() {
+  if (!state.cook) return;
+  if (state.cook.i === 0) { toast('This is the first step'); readStep(); return; }
+  cookGo(-1);
+}
+function finishCook() {
+  const r = byId(state.cook.id);
+  hush();
+  toast(isToday(cookDates(r)[0]) ? 'That’s every step. Enjoy!' : 'That’s every step. Tap “We made this” to log it.');
+  actions.cookExit();
+}
+
+/** Reads the current step. Without force, only when reading aloud is on. */
+function readStep(force = false) {
+  const c = state.cook; if (!c) return;
+  const s = cookSteps(byId(c.id))[c.i]; if (!s) return;
+  const el = $('#ckStep'); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  if (!speechSupported) { if (force) toast('This browser can’t read aloud.'); return; }
+  if (!force && !speakOn()) return;
+  const wasOn = listener.on;
+  if (wasOn) listener.pause(); // so it doesn't hear itself
+  drawVoice();
+  speak(`Step ${s.n}. ${s.text}`, latest => {
+    if (latest && wasOn && state.cook && listener.on) listener.resume();
+    drawVoice();
+  });
+}
+
+function onVoice(cmd) {
+  if (!state.cook) return;
+  heard = cmd; clearTimeout(heardT);
+  heardT = setTimeout(() => { heard = ''; drawVoice(); }, 2500);
+  if (cmd === 'next') cookNext();
+  else if (cmd === 'back') cookPrev();
+  else if (cmd === 'repeat') readStep(true);
+  else if (cmd === 'stop') {
+    const n = silenceTimers(); hush();
+    if (listener.on) listener.resume();
+    toast(n ? `Stopped ${plural(n, 'timer')}` : 'Stopped');
+  }
+  drawVoice();
+}
+
+const VOICE_TEXT = {
+  listening: ['Listening. Say <b>next</b>, <b>back</b> or <b>repeat</b>.', '<button class="vbtn" data-a="cookVoiceOff">Turn off</button>'],
+  starting: ['Turning on the microphone…', ''],
+  paused: ['Reading the step aloud…', ''],
+  off: ['Voice commands are off.', '<button class="vbtn pri" data-a="cookVoiceOn">Turn on voice</button>'],
+  stopped: ['Voice stopped listening.', '<button class="vbtn pri" data-a="cookVoiceOn">Restart voice</button>'],
+  blocked: ['The microphone is blocked for this site. In Safari, tap <b>aA</b>, then Website Settings, and allow it.', '<button class="vbtn pri" data-a="cookVoiceOn">Try again</button>'],
+  nomic: ['No microphone was found.', '<button class="vbtn" data-a="cookVoiceOn">Try again</button>'],
+  unsupported: ['Voice commands don’t work in this browser. Tap the buttons or swipe instead.', '']
+};
+function drawVoice() {
+  const box = $('#ckVoice'); if (!box) return;
+  let st = voiceSupported ? listener.status : 'unsupported';
+  if (st === 'paused' && !(speechSupported && speechSynthesis.speaking)) st = listener.on ? 'starting' : 'off';
+  const [msg, btn] = VOICE_TEXT[st] || VOICE_TEXT.off;
+  const live = st === 'listening' || st === 'paused' || st === 'starting';
+  const sp = speakOn();
+  box.innerHTML = `<div class="vb ${st}"><span class="vdot">${icon(live ? 'mic' : 'micoff')}</span>
+      <p>${heard ? `<span class="heard">Heard “${esc(heard)}”</span>` : ''}${msg}</p>${btn}</div>
+    ${speechSupported ? `<button class="vspk${sp ? ' on' : ''}" data-a="cookSpeak" aria-pressed="${sp}">${icon('speaker')}<span>${sp ? 'Reading aloud' : 'Read aloud'}</span></button>` : ''}`;
+}
+
+function openCookIngredients() {
+  const r = byId(state.cook?.id); if (!r) return;
+  const base = r.servings || 0, sv = state.servings[r.id] || base, factor = base && sv ? sv / base : 1;
+  const checked = state.checked[r.id] || (state.checked[r.id] = new Set());
+  sheet(`
+    <div class="shead"><span></span><h2>Ingredients</h2><button class="tbtn" data-a="close">Done</button></div>
+    <div class="sbody ckings">
+      ${base ? `<p class="d">For ${plural(sv, 'serving')}.</p>` : ''}
+      ${(r.ingredientGroups || []).map((g, gi) => `
+        ${g.name ? `<h3 class="grp">${esc(g.name)}</h3>` : ''}
+        <ul class="ings">${(g.items || []).map((it, ii) => {
+          const k = `${gi}.${ii}`;
+          return `<li><button class="ing${checked.has(k) ? ' on' : ''}" data-a="ing" data-v="${k}" aria-pressed="${checked.has(k)}"><span class="box">${icon('check')}</span><span>${esc(scaleLine(it, factor))}</span></button></li>`;
+        }).join('')}</ul>`).join('')}
+    </div>`);
+}
+
+async function holdCookWake(on) {
+  if (cookWakeBusy) return;
+  cookWakeBusy = true;
+  try {
+    if (on && !state.cookWake && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+      state.cookWake = await navigator.wakeLock.request('screen');
+      state.cookWake.addEventListener('release', () => { state.cookWake = null; });
+      if (!state.cook) { const w = state.cookWake; state.cookWake = null; w.release(); }
+    } else if (!on && state.cookWake) { const w = state.cookWake; state.cookWake = null; await w.release(); }
+  } catch { state.cookWake = null; }
+  cookWakeBusy = false;
+}
+
 const actions = {
   back: () => (state.depth > 0 ? history.back() : (location.hash = '#/')),
   settings: () => openSettings(),
@@ -922,14 +1125,34 @@ const actions = {
   saveKey: () => saveKeyFromSheet(),
   clearKey: () => { if (confirm('Remove the GitHub key from this phone?')) { setKey(''); openSettings(); renderSync(); } },
   refresh: () => { closeSheet(); sync(); },
-  diffInfo: () => diffInfo()
+  diffInfo: () => diffInfo(),
+  cook: v => startCook(v),
+  cookExit: () => {
+    const id = state.cook?.id;
+    if (state.depth > 0 && cookCameFromRecipe) history.back();
+    else location.hash = id ? `#/r/${encodeURIComponent(id)}` : '#/';
+  },
+  cookNext: () => cookNext(),
+  cookPrev: () => cookPrev(),
+  cookRepeat: () => { primeSpeech(); readStep(true); },
+  cookIngs: () => openCookIngredients(),
+  cookVoiceOn: () => { localStorage.setItem(LS.cookVoice, '1'); primeSpeech(); listener.start(); drawVoice(); },
+  cookVoiceOff: () => { localStorage.setItem(LS.cookVoice, '0'); listener.stop(); drawVoice(); },
+  cookSpeak: () => {
+    const on = !speakOn(); localStorage.setItem(LS.cookSpeak, on ? '1' : '0');
+    if (on) { primeSpeech(); readStep(true); } else { hush(); if (listener.on) listener.resume(); }
+    drawVoice();
+  }
 };
 function toggleIn(arr, v) { const i = arr.indexOf(v); i >= 0 ? arr.splice(i, 1) : arr.push(v); }
 function remove(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); }
 function splitOnce(s) { const i = s.indexOf('|'); return [s.slice(0, i), s.slice(i + 1)]; }
-const currentId = () => decodeURIComponent((location.hash.match(/^#\/r\/(.+)$/) || [])[1] || '');
+const currentId = () => decodeURIComponent((location.hash.match(/^#\/(?:r|cook)\/(.+)$/) || [])[1] || '');
 
 document.addEventListener('click', e => {
+  // In cook mode, tapping a timer for this recipe shouldn't leave cook mode.
+  const tl = e.target.closest('.tmr-info');
+  if (tl && state.cook && tl.getAttribute('href') === `#/r/${encodeURIComponent(state.cook.id)}`) { e.preventDefault(); return; }
   const el = e.target.closest('[data-a]');
   if (!el) return;
   const fn = actions[el.dataset.a];
@@ -937,7 +1160,14 @@ document.addEventListener('click', e => {
   e.preventDefault();
   fn(el.dataset.v, el);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+document.addEventListener('keydown', e => {
+  if (state.cook && !$('#sheet').classList.contains('open') && !e.target.closest?.('input,textarea,select')) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); cookNext(); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); cookPrev(); return; }
+    if (e.key === 'Escape') { actions.cookExit(); return; }
+  }
+  if (e.key === 'Escape') closeSheet();
+});
 
 // ---------- routing ----------
 let lastRoute = '';
@@ -948,7 +1178,11 @@ function route(soft = false) {
   lastRoute = h;
   let m;
   if (soft && h === '#/') state.homeScroll = scrollY;
-  if ((m = h.match(/^#\/r\/(.+)$/))) renderRecipe(decodeURIComponent(m[1]), soft);
+  const cookM = h.match(/^#\/cook\/(.+)$/);
+  if (!cookM && state.cook) endCook();
+  document.body.classList.toggle('cooking', !!cookM);
+  if (cookM) renderCook(decodeURIComponent(cookM[1]), soft);
+  else if ((m = h.match(/^#\/r\/(.+)$/))) renderRecipe(decodeURIComponent(m[1]), soft);
   else if ((m = h.match(/^#\/edit\/(.+)$/))) renderEdit(decodeURIComponent(m[1]));
   else if (h === '#/new') { renderEdit('', state.prefill || {}); state.prefill = null; }
   else renderHome();
@@ -962,7 +1196,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     if (Date.now() - state.lastSync > 60000) sync({ quiet: true });
     if ($('#wake')?.checked && !state.wake) toggleWake(true);
-  }
+    if (state.cook) { holdCookWake(true); if (listener.on) listener.resume(); }
+  } else if (state.cook && listener.on) listener.pause();
 });
 
 // A link shared into the app (for an iPhone Shortcut): …/?add=https://site/recipe

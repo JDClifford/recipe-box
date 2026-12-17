@@ -1,6 +1,6 @@
 // Kitchen timers. They live on this device only and keep counting if the page reloads,
 // because each one stores the moment it ends rather than a running count.
-import { formatClock } from './core.js?v=5';
+import { formatClock } from './core.js?v=6';
 
 const LSK = 'rb.timers';
 const MAX = 8;
@@ -179,4 +179,13 @@ async function holdWake(on) {
       wake.addEventListener('release', () => { wake = null; });
     } else if (!on && wake) { await wake.release(); wake = null; }
   } catch { wake = null; }
+}
+
+/** Stops every timer that is ringing. Returns how many it stopped. */
+export function silenceTimers() {
+  const n = timers.filter(t => t.done).length;
+  if (!n) return 0;
+  timers = timers.filter(t => !t.done);
+  persist(); render();
+  return n;
 }
