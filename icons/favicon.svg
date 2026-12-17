@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CF5A31"/><stop offset="1" stop-color="#A9391B"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<g transform="translate(256 252) scale(3.2)"><mask id="m" maskUnits="userSpaceOnUse" x="-80" y="-80" width="160" height="160"><rect x="-80" y="-80" width="160" height="160" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="7"><g transform="rotate(27 0 12)"><ellipse cx="0" cy="-30" rx="13" ry="18"/><path d="M-4.2 -14 C-2.9 -7 -2.8 0 -3.3 8 L-4.6 43 A4.6 4.6 0 0 0 4.6 43 L3.3 8 C2.8 0 2.9 -7 4.2 -14 Z"/></g></g></mask><g fill="#FBF3E6" mask="url(#m)"><g transform="rotate(-27 0 12)"><ellipse cx="0" cy="-30" rx="13" ry="18"/><path d="M-4.2 -14 C-2.9 -7 -2.8 0 -3.3 8 L-4.6 43 A4.6 4.6 0 0 0 4.6 43 L3.3 8 C2.8 0 2.9 -7 4.2 -14 Z"/></g></g><g fill="#FBF3E6"><g transform="rotate(27 0 12)"><ellipse cx="0" cy="-30" rx="13" ry="18"/><path d="M-4.2 -14 C-2.9 -7 -2.8 0 -3.3 8 L-4.6 43 A4.6 4.6 0 0 0 4.6 43 L3.3 8 C2.8 0 2.9 -7 4.2 -14 Z"/></g></g></g>
+</svg>
