@@ -124,3 +124,73 @@ export function stem(w) {
   if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
   return w;
 }
+
+// ---------- Meal types ----------
+export const MEALS = ['Dinner', 'Breakfast', 'Lunch', 'Sides', 'Snacks', 'Desserts', 'Drinks'];
+const MEAL_WORDS = [
+  [/breakfast|brunch|pancake|waffle|oatmeal|omelet|french toast|granola|frittata/i, 'Breakfast'],
+  [/dessert|cookie|\bcakes?\b|cupcake|brownie|\bpie crust|cobbler|pudding|ice cream|bak(ed|ing) goods|\bsweets\b/i, 'Desserts'],
+  [/drink|beverage|cocktail|smoothie/i, 'Drinks'], [/snack|appeti[sz]er|starter|\bdip\b/i, 'Snacks'],
+  [/\bside|salad/i, 'Sides'], [/lunch|sandwich/i, 'Lunch'], [/dinner|main|entr[eé]e|supper/i, 'Dinner']
+];
+/** Picks a meal type from a site's category, like "Main Course" or "Side Dish". */
+export function mealFromText(s) {
+  for (const [re, m] of MEAL_WORDS) if (re.test(String(s || ''))) return m;
+  return null;
+}
+/** A recipe's meal types. Older recipes only have `course`. */
+export function mealsOf(r) {
+  const list = Array.isArray(r.meals) ? r.meals.filter(m => MEALS.includes(m)) : [];
+  if (list.length) return list;
+  return [mealFromText(r.course) || 'Dinner'];
+}
+
+// ---------- Times written in steps, for timers ----------
+const FR = '½¼¾⅓⅔';
+const WORD_NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10, fifteen: 15, twenty: 20, thirty: 30 };
+const DUR = new RegExp(
+  `\\b(\\d+(?:\\.\\d+)?(?:\\s*[${FR}])?|[${FR}]|an?|one|two|three|four|five|ten|fifteen|twenty|thirty)` +
+  `(?:\\s*(?:-|–|—|to|or)\\s*(\\d+(?:\\.\\d+)?))?` +
+  `\\s*(?:more\\s+|additional\\s+|extra\\s+)?(hours?|hrs?|minutes?|mins?|seconds?|secs?)\\b`, 'gi');
+const unitSec = u => (/^h/i.test(u) ? 3600 : /^m/i.test(u) ? 60 : 1);
+function numOf(s) {
+  s = String(s).toLowerCase().trim();
+  if (WORD_NUM[s] != null) return WORD_NUM[s];
+  return parseNum(s);
+}
+
+/**
+ * Finds times in a step, like "3–5 minutes", "about 1 hour", "30 seconds" or "1 hour 15 minutes".
+ * Returns [{ start, end, seconds, maxSeconds }]. A range counts down from its low end.
+ */
+export function findDurations(text) {
+  const out = [];
+  const s = String(text || '');
+  DUR.lastIndex = 0;
+  let m;
+  while ((m = DUR.exec(s))) {
+    const u = unitSec(m[3]);
+    const lo = numOf(m[1]) * u;
+    const hi = m[2] ? parseNum(m[2]) * u : lo;
+    if (!lo || lo > 24 * 3600) continue;
+    const prev = out[out.length - 1];
+    // "1 hour 30 minutes" or "1 hour and 15 minutes" make one timer
+    if (prev && prev.maxSeconds === prev.seconds && prev.seconds % 3600 === 0 && u === 60 && /^\s*(and\s+)?$/i.test(s.slice(prev.end, m.index))) {
+      prev.end = m.index + m[0].length; prev.seconds += lo; prev.maxSeconds += hi;
+      continue;
+    }
+    out.push({ start: m.index, end: m.index + m[0].length, seconds: Math.round(lo), maxSeconds: Math.round(Math.max(lo, hi)) });
+  }
+  return out;
+}
+
+export function formatClock(sec) {
+  sec = Math.max(0, Math.ceil(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60;
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`;
+}
+export function formatSeconds(sec) {
+  if (sec < 60) return `${sec} sec`;
+  const min = Math.round(sec / 60);
+  return formatMinutes(min);
+}

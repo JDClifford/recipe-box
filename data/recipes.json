@@ -94,7 +94,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-16T23:30:00Z"
+      "addedAt": "2026-12-16T23:30:00Z",
+      "meals": [
+        "Dinner"
+      ]
     },
     {
       "id": "cucumber-avocado-salad",
@@ -109,7 +112,7 @@
       "prepMin": 15,
       "cookMin": 0,
       "totalMin": 15,
-      "course": "Side",
+      "course": "Sides",
       "cuisine": "American",
       "difficulty": "Easy",
       "difficultyDerived": true,
@@ -150,7 +153,11 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:00:56.465Z"
+      "addedAt": "2026-12-17T00:00:56.465Z",
+      "meals": [
+        "Sides",
+        "Lunch"
+      ]
     },
     {
       "id": "creamy-tuscan-salmon",
@@ -216,7 +223,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:00:57.465Z"
+      "addedAt": "2026-12-17T00:00:57.465Z",
+      "meals": [
+        "Dinner"
+      ]
     },
     {
       "id": "air-fryer-salmon-bites",
@@ -290,7 +300,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:00:58.465Z"
+      "addedAt": "2026-12-17T00:00:58.465Z",
+      "meals": [
+        "Dinner"
+      ]
     },
     {
       "id": "dijon-dill-panko-crusted-salmon",
@@ -390,7 +403,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:00:59.465Z"
+      "addedAt": "2026-12-17T00:00:59.465Z",
+      "meals": [
+        "Dinner"
+      ]
     },
     {
       "id": "napa-cabbage-rolls",
@@ -471,7 +487,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:01:00.465Z"
+      "addedAt": "2026-12-17T00:01:00.465Z",
+      "meals": [
+        "Dinner"
+      ]
     },
     {
       "id": "hot-honey-pasta-salad",
@@ -486,7 +505,7 @@
       "prepMin": 10,
       "cookMin": 15,
       "totalMin": 25,
-      "course": "Side",
+      "course": "Sides",
       "cuisine": "Italian-inspired",
       "difficulty": "Easy",
       "difficultyDerived": true,
@@ -540,7 +559,11 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:01:01.465Z"
+      "addedAt": "2026-12-17T00:01:01.465Z",
+      "meals": [
+        "Sides",
+        "Lunch"
+      ]
     },
     {
       "id": "beef-burrito-bowls",
@@ -628,7 +651,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:01:02.465Z"
+      "addedAt": "2026-12-17T00:01:02.465Z",
+      "meals": [
+        "Dinner"
+      ]
     },
     {
       "id": "creamy-parmesan-mushroom-wild-rice-soup",
@@ -696,7 +722,11 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:01:03.465Z"
+      "addedAt": "2026-12-17T00:01:03.465Z",
+      "meals": [
+        "Dinner",
+        "Lunch"
+      ]
     },
     {
       "id": "best-ever-chili",
@@ -762,7 +792,11 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:01:04.465Z"
+      "addedAt": "2026-12-17T00:01:04.465Z",
+      "meals": [
+        "Dinner",
+        "Lunch"
+      ]
     },
     {
       "id": "black-pepper-chicken",
@@ -847,7 +881,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:01:05.465Z"
+      "addedAt": "2026-12-17T00:01:05.465Z",
+      "meals": [
+        "Dinner"
+      ]
     },
     {
       "id": "garlic-butter-baked-salmon",
@@ -915,7 +952,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:01:06.465Z"
+      "addedAt": "2026-12-17T00:01:06.465Z",
+      "meals": [
+        "Dinner"
+      ]
     },
     {
       "id": "classic-shepherds-pie",
@@ -1005,7 +1045,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:01:07.465Z"
+      "addedAt": "2026-12-17T00:01:07.465Z",
+      "meals": [
+        "Dinner"
+      ]
     },
     {
       "id": "honey-garlic-chicken-thighs",
@@ -1081,7 +1124,10 @@
         "last": null
       },
       "addedBy": "John",
-      "addedAt": "2026-12-17T00:01:08.465Z"
+      "addedAt": "2026-12-17T00:01:08.465Z",
+      "meals": [
+        "Dinner"
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@
 // Most recipe sites embed schema.org Recipe data (JSON-LD) for search engines; that is what this reads.
 
 import { readFile, writeFile, appendFile } from 'node:fs/promises';
-import { deriveDifficulty, isoToMinutes, slugify, DIFFICULTIES } from '../js/core.js';
+import { deriveDifficulty, isoToMinutes, slugify, DIFFICULTIES, mealFromText } from '../js/core.js';
 
 const DATA = new URL('../data/recipes.json', import.meta.url);
 const MAX_BYTES = 6 * 1024 * 1024;
@@ -124,6 +124,7 @@ function normalize(r, url, siteName) {
     servings: yieldOf(r.recipeYield),
     prepMin, cookMin, totalMin,
     course: clip(textOf(r.recipeCategory).split(',')[0] || '', 40) || null,
+    meals: [mealFromText(textOf(r.recipeCategory)) || mealFromText(textOf(r.name)) || 'Dinner'],
     cuisine: clip(textOf(r.recipeCuisine).split(',')[0] || '', 40) || null,
     difficulty: null,
     difficultyDerived: true,
