@@ -43,7 +43,8 @@ const safeUrl = u => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '');
 const safeImg = u => (/^https:\/\//i.test(String(u || '')) ? String(u) : '');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
-function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
+// Warm food tones only (tomato, terracotta, saffron), so placeholders never come out purple or blue.
+function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return (h % 60) - 12; }
 function shortDate(iso) {
   if (!iso) return '';
   const d = new Date(iso), now = new Date();

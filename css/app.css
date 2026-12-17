@@ -76,7 +76,7 @@ h1.large{font-family:var(--serif);font-size:36px;line-height:1.1;font-weight:700
 @media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:transform .15s}
 .card:active{transform:scale(.97)}
-.ph,.hero{position:relative;background:linear-gradient(145deg,hsl(var(--h) 70% 72%),hsl(calc(var(--h) + 35) 75% 58%));display:grid;place-items:center;overflow:hidden}
+.ph,.hero{position:relative;background:linear-gradient(145deg,hsl(var(--h) 62% 74%),hsl(calc(var(--h) + 18) 66% 58%));display:grid;place-items:center;overflow:hidden}
 @media (prefers-color-scheme:dark){.ph,.hero{background:linear-gradient(145deg,hsl(var(--h) 45% 32%),hsl(calc(var(--h) + 35) 50% 22%))}}
 .ph{aspect-ratio:4/3}
 .ph>span,.hero>span{color:rgba(255,255,255,.85)}
