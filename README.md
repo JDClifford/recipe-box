@@ -1,4 +1,4 @@
-# Two Spoons
+# The Clifford Kitchen
 
 Our recipe app: search the recipes we cook by name, ingredient, difficulty and time, and add new ones from a link. It's a static site served by GitHub Pages and installs on an iPhone from Safari (Share > Add to Home Screen).
 

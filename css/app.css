@@ -1,10 +1,10 @@
 :root{color-scheme:light dark;
-  --bg:light-dark(#f7f1e8,#14110f);--card:light-dark(#fffdf9,#221d19);--fill:light-dark(#efe6da,#2d2622);--fill2:light-dark(#e4d8c8,#3a312b);
-  --ink:light-dark(#231a14,#f6efe6);--mute:light-dark(#7a6c60,#ab9f94);--faint:light-dark(#ab9e91,#6e645b);--line:light-dark(#e8ddcf,#2f2823);
-  --acc:light-dark(#b9441f,#f0845c);--acc-ink:light-dark(#fff,#1a0f0a);--acc-soft:light-dark(#f8e4da,#3b2117);
+  --bg:light-dark(#f6f1e6,#111412);--card:light-dark(#fffdf8,#1c211e);--fill:light-dark(#ede6d8,#272d29);--fill2:light-dark(#e1d8c6,#343b36);
+  --ink:light-dark(#1f2420,#f3efe6);--mute:light-dark(#6f6a5f,#a7a99f);--faint:light-dark(#a7a093,#686c64);--line:light-dark(#e6ddcc,#2a302c);
+  --acc:light-dark(#2f6249,#8fcaa7);--acc-ink:light-dark(#f8f1e3,#0e1d15);--acc-soft:light-dark(#e2ede5,#18291f);
   --ok:light-dark(#2f9e55,#34c759);--ok-soft:light-dark(#e6f5ea,#10301b);--warn:light-dark(#b45309,#fbbf24);--warn-soft:light-dark(#fef3c7,#3a2a07);
-  --easy:light-dark(#2f9e55,#34c759);--med:light-dark(#c2410c,#ff9f0a);--hard:light-dark(#be123c,#ff453a);
-  --bar:light-dark(rgba(247,241,232,.84),rgba(20,17,15,.8));
+  --easy:light-dark(#4d7c0f,#a3e635);--med:light-dark(#c2410c,#ff9f0a);--hard:light-dark(#be123c,#ff453a);
+  --bar:light-dark(rgba(246,241,230,.85),rgba(17,20,18,.8));
   --serif:ui-serif,"New York","Iowan Old Style",Charter,Georgia,serif;
   --r:18px;--sh:0 1px 2px rgba(0,0,0,.04),0 10px 30px light-dark(rgba(60,40,20,.08),rgba(0,0,0,.45));
 }
@@ -31,7 +31,7 @@ svg.i.sm{width:14px;height:14px}svg.i.big{width:44px;height:44px;stroke-width:1.
 #top.scrolled #ttl{opacity:1}
 .ibtn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--acc)}
 .ibtn svg{width:23px;height:23px}
-.ibtn.acc{background:var(--acc);color:var(--acc-ink);width:36px;height:36px;margin-right:4px;box-shadow:0 4px 12px light-dark(rgba(185,68,31,.3),rgba(0,0,0,.4))}
+.ibtn.acc{background:var(--acc);color:var(--acc-ink);width:36px;height:36px;margin-right:4px;box-shadow:0 4px 12px light-dark(rgba(47,98,73,.3),rgba(0,0,0,.4))}
 .ibtn.acc svg{width:20px;height:20px;stroke-width:2.5}
 .ibtn.fav svg{fill:currentColor}
 .ibtn:active,.back:active,.tbtn:active{opacity:.5}
@@ -230,6 +230,6 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 
 /* brand lockup */
 .brand{display:flex;align-items:center;gap:12px;margin:6px 0 16px;color:var(--acc)}
-.brand .mark{width:46px;height:50px;flex:none}
-.wordmark{font-family:var(--serif);font-size:34px;line-height:1;font-weight:700;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.brand .mark{width:52px;height:52px;flex:none;filter:drop-shadow(0 3px 8px light-dark(rgba(33,71,58,.25),rgba(0,0,0,.4)))}
+.wordmark{font-family:var(--serif);font-size:clamp(25px,7.2vw,34px);line-height:1;font-weight:700;letter-spacing:-.02em;margin:0;color:var(--ink)}
 .tagline{margin:5px 0 0;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}

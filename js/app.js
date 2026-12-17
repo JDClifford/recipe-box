@@ -44,8 +44,8 @@ const safeImg = u => (/^https:\/\//i.test(String(u || '')) ? String(u) : '');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
 // Warm food tones only (tomato, terracotta, saffron), so placeholders never come out purple or blue.
-const BRAND = 'Two Spoons';
-const MARK = `<svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -54 100 108"><g transform="translate(0 0) scale(1.0)"><mask id="brandcut" maskUnits="userSpaceOnUse" x="-80" y="-80" width="160" height="160"><rect x="-80" y="-80" width="160" height="160" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="7"><g transform="rotate(27 0 12)"><ellipse cx="0" cy="-30" rx="13" ry="18"/><path d="M-4.2 -14 C-2.9 -7 -2.8 0 -3.3 8 L-4.6 43 A4.6 4.6 0 0 0 4.6 43 L3.3 8 C2.8 0 2.9 -7 4.2 -14 Z"/></g></g></mask><g fill="currentColor" mask="url(#brandcut)"><g transform="rotate(-27 0 12)"><ellipse cx="0" cy="-30" rx="13" ry="18"/><path d="M-4.2 -14 C-2.9 -7 -2.8 0 -3.3 8 L-4.6 43 A4.6 4.6 0 0 0 4.6 43 L3.3 8 C2.8 0 2.9 -7 4.2 -14 Z"/></g></g><g fill="currentColor"><g transform="rotate(27 0 12)"><ellipse cx="0" cy="-30" rx="13" ry="18"/><path d="M-4.2 -14 C-2.9 -7 -2.8 0 -3.3 8 L-4.6 43 A4.6 4.6 0 0 0 4.6 43 L3.3 8 C2.8 0 2.9 -7 4.2 -14 Z"/></g></g></g></svg>`;
+const BRAND = 'The Clifford Kitchen';
+const MARK = `<svg class="mark" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="currentColor"/><circle cx="50" cy="50" r="43" fill="none" style="stroke:var(--acc-ink)" stroke-opacity=".6" stroke-width="1.4"/><path style="fill:var(--acc-ink)" transform="translate(51.2 50.5) scale(0.07309941520467836 -0.07309941520467836) translate(-278 -332)" d="M25 325Q25 498 97.5 586.0Q170 674 312 674Q372 674 418.5 657.5Q465 641 491.0 611.0Q517 581 517 542Q517 506 494.0 481.0Q471 456 437 456Q413 456 391.5 469.0Q370 482 360 502Q376 529 376 555Q376 585 357.5 603.0Q339 621 308 621Q190 621 190 342Q190 201 227.0 129.5Q264 58 346 58Q386 58 425.0 77.0Q464 96 498 133L531 101Q484 48 426.5 19.0Q369 -10 313 -10Q172 -10 98.5 75.0Q25 160 25 325Z"/></svg>`;
 
 function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return (h % 60) - 12; }
 function shortDate(iso) {
@@ -235,7 +235,7 @@ function renderHome() {
   ];
   $('#view').innerHTML = `
     <section class="home">
-      <header class="brand">${MARK}<div><h1 class="wordmark">${BRAND}</h1><p class="tagline">The recipes we cook at home</p></div></header>
+      <header class="brand">${MARK}<div><h1 class="wordmark">${BRAND}</h1><p class="tagline">Recipes from our table</p></div></header>
       <label class="search">${icon('search')}
         <input id="q" type="search" placeholder="Search recipes, ingredients, tags" value="${esc(state.q)}" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="Search">
         <button class="clear${state.q ? ' on' : ''}" data-a="clearQ" aria-label="Clear search">${icon('close')}</button>
@@ -636,7 +636,7 @@ function openSettings(note = '') {
       ${key ? `<div class="keyrow"><span class="okpill">${icon('check')} Key saved on this phone</span><button class="linkish danger" data-a="clearKey">Remove</button></div>` : `
       <ol class="ghsteps">
         <li>On GitHub, open Settings, then Developer settings, then Fine-grained tokens, and tap Generate new token.</li>
-        <li>Name it “Two Spoons” and pick an expiration.</li>
+        <li>Name it “Clifford Kitchen” and pick an expiration.</li>
         <li>Under Repository access, choose Only select repositories and pick <b>${esc(GH.repo)}</b>.</li>
         <li>Under Permissions, set <b>Contents</b> to Read and write and <b>Actions</b> to Read and write. Leave the rest as is.</li>
         <li>Generate it, copy it, and paste it below.</li>
