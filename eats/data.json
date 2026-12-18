@@ -1,0 +1,1808 @@
+{
+ "version": 1,
+ "updated": "2026-12-18",
+ "places": [
+  {
+   "id": "curate-bar-de-tapas",
+   "name": "Cúrate Bar de Tapas",
+   "cuisine": "Spanish tapas",
+   "area": "Downtown",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/curatebardetapas",
+   "site": "https://www.curatetapasbar.com/location/curate-bar-de-tapas/",
+   "address": "13 Biltmore Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails",
+    "Local favorite",
+    "James Beard"
+   ],
+   "blurb": "Katie Button's Spanish tapas bar and a 2026 Michelin pick. Book well ahead.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "luminosa",
+   "name": "Luminosa",
+   "cuisine": "Appalachian Italian",
+   "area": "Downtown",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/luminosa-asheville",
+   "site": "https://ashevilleflatiron.com",
+   "address": "20 Battery Park Ave",
+   "meals": [
+    "dinner",
+    "brunch"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails",
+    "Brunch"
+   ],
+   "blurb": "Wood-fired Italian with mountain ingredients in the Flat Iron Hotel. Michelin Bib Gourmand.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "table",
+   "name": "Table",
+   "cuisine": "New American",
+   "area": "Downtown",
+   "price": 3,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/table-asheville",
+   "address": "18 N Lexington Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails",
+    "Local favorite"
+   ],
+   "blurb": "Small seasonal plates and house pasta from a husband-and-wife team. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "ukiah-japanese-smokehouse",
+   "name": "Ukiah Japanese Smokehouse",
+   "cuisine": "Japanese smokehouse",
+   "area": "South Slope",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/buya-asheville-name-tbd-asheville",
+   "site": "https://ukiahrestaurant.com/",
+   "address": "121 Biltmore Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails",
+    "Tasting menu",
+    "Patio"
+   ],
+   "blurb": "Smoked meats, raw bar and skewers around a big four-sided bar. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "soprana-rooftop-cucina",
+   "name": "Soprana Rooftop Cucina",
+   "cuisine": "Italian, pizza",
+   "area": "Downtown",
+   "price": 2,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/soprana-rooftop-cucina",
+   "address": "192 Haywood St, 7th floor",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Patio",
+    "Cocktails"
+   ],
+   "blurb": "Brick-oven pizza on a rooftop terrace with Blue Ridge views. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "le-parisien",
+   "name": "Le Parisien",
+   "cuisine": "French bistro",
+   "area": "Downtown",
+   "price": 4,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/le-parisien-restaurant-asheville",
+   "address": "62 N Lexington Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails"
+   ],
+   "blurb": "New French bistro in the old Bouchon space. Dinner Wednesday to Sunday.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "posana",
+   "name": "Posana",
+   "cuisine": "Farm-to-table, all gluten-free",
+   "area": "Downtown",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/posana",
+   "site": "https://posanarestaurant.com/",
+   "address": "1 Biltmore Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Vegetarian-friendly",
+    "Cocktails"
+   ],
+   "blurb": "Polished farm-to-table dinners on Pack Square. Second location with brunch in Biltmore Park.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "bargello",
+   "name": "Bargello",
+   "cuisine": "Italian, Mediterranean",
+   "area": "Downtown",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/bargello-asheville",
+   "address": "7 Patton Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails"
+   ],
+   "blurb": "Hotel Arras restaurant with Italian-leaning plates, right on Pack Square.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "the-market-place",
+   "name": "The Market Place",
+   "cuisine": "Farm-to-table American",
+   "area": "Downtown",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/the-market-place-restaurant",
+   "site": "https://marketplace-restaurant.com",
+   "address": "20 Wall St",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Local favorite"
+   ],
+   "blurb": "Wall Street fine dining since 1979, doing seasonal Appalachian food.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "modesto-trattoria",
+   "name": "Modesto Trattoria",
+   "cuisine": "Italian",
+   "area": "Downtown",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/modesto-trattoria",
+   "address": "1 Page Ave, Grove Arcade",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night"
+   ],
+   "blurb": "Handmade pasta and Italian classics inside the Grove Arcade.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "chorizo",
+   "name": "Chorizo",
+   "cuisine": "Latin tapas",
+   "area": "Downtown",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/chorizo-asheville",
+   "address": "1 Page Ave, Grove Arcade",
+   "meals": [
+    "brunch",
+    "dinner"
+   ],
+   "tags": [
+    "Brunch",
+    "Cocktails",
+    "Casual"
+   ],
+   "blurb": "Revived Latin tapas spot with grilled octopus and agave drinks. Brunch by day.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "mehfil",
+   "name": "Mehfil",
+   "cuisine": "Indian",
+   "area": "Downtown",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://opentable.com/r/mehfil-asheville",
+   "address": "5 Biltmore Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Vegetarian-friendly",
+    "Late night",
+    "Casual"
+   ],
+   "blurb": "Indian with a lunch buffet and a late-night menu, just off Pack Square.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "laila",
+   "name": "Laila",
+   "cuisine": "Modern Indian",
+   "area": "Downtown",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://opentable.com/r/laila-asheville",
+   "address": "77 Biltmore Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Vegetarian-friendly"
+   ],
+   "blurb": "Colorful modern Indian with tandoori, biryani and curries.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "andaaz",
+   "name": "Andaaz",
+   "cuisine": "North Indian",
+   "area": "Downtown",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/andaaz-asheville-2",
+   "address": "15 Page Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Vegetarian-friendly",
+    "Date night"
+   ],
+   "blurb": "Upscale North Indian, reopened downtown in 2026. Walk-in lunch buffet, booked dinners.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "wildwood-still",
+   "name": "Wildwood Still",
+   "cuisine": "Appalachian small plates",
+   "area": "Downtown",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/wildwood-still-asheville",
+   "address": "61 Biltmore Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Cocktails",
+    "Patio",
+    "Date night"
+   ],
+   "blurb": "Shareable Appalachian plates and creative cocktails with mountain views.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "hemingway-s-cuba",
+   "name": "Hemingway's Cuba",
+   "cuisine": "Cuban",
+   "area": "Downtown",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/hemingways-cuba-asheville",
+   "address": "15 Page Ave, 4th floor",
+   "meals": [
+    "brunch",
+    "dinner"
+   ],
+   "tags": [
+    "Patio",
+    "Cocktails",
+    "Brunch"
+   ],
+   "blurb": "Fourth-floor Cuban terrace with mojitos and weekend brunch.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "mela",
+   "name": "Mela",
+   "cuisine": "Indian",
+   "area": "Downtown",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://opentable.com/r/mela-indian-restaurant-asheville",
+   "address": "70 N Lexington Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Vegetarian-friendly",
+    "Casual"
+   ],
+   "blurb": "Longtime Lexington Ave Indian with a daily lunch buffet and tandoor dinners.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "strada-italiano",
+   "name": "Strada Italiano",
+   "cuisine": "Italian",
+   "area": "Downtown",
+   "price": 2,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/strada-italiano",
+   "site": "https://stradaitaliano.squarespace.com",
+   "address": "27 Broadway St",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Patio",
+    "Casual"
+   ],
+   "blurb": "Neighborhood Italian with a rooftop patio you can book.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "chestnut",
+   "name": "Chestnut",
+   "cuisine": "New American",
+   "area": "Downtown",
+   "price": 2,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/chestnut",
+   "address": "48 Biltmore Ave",
+   "meals": [
+    "brunch",
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Brunch",
+    "Casual",
+    "Local favorite"
+   ],
+   "blurb": "Corner Kitchen team's easygoing spot for comfort-forward lunch, dinner and brunch.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "zambra",
+   "name": "Zambra",
+   "cuisine": "Spanish tapas",
+   "area": "Downtown",
+   "price": 3,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/zambra",
+   "site": "https://zambratapas.com",
+   "address": "85 W Walnut St",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails"
+   ],
+   "blurb": "Moody candlelit tapas cave and a downtown date spot for decades.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "sen-vietnamese-street-food",
+   "name": "SEN Vietnamese Street Food",
+   "cuisine": "Vietnamese",
+   "area": "Downtown",
+   "price": 1,
+   "res": "walkin",
+   "address": "89 Patton Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual"
+   ],
+   "blurb": "New Vietnamese street-food counter in the old Sonora space.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "jazmin-pan-asian",
+   "name": "Jazmin Pan Asian",
+   "cuisine": "Pan-Asian",
+   "area": "Downtown",
+   "price": 2,
+   "res": "phone",
+   "address": "22 College St",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Vegetarian-friendly"
+   ],
+   "blurb": "Dishes from seven Asian countries under one roof. Opened late 2025.",
+   "check": true,
+   "added": "2026-12-18"
+  },
+  {
+   "id": "el-tesoro",
+   "name": "El Tesoro",
+   "cuisine": "Mexican, tequila bar",
+   "area": "Downtown",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/el-tesoro-asheville",
+   "address": "24 Wall St",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Cocktails"
+   ],
+   "blurb": "Brand-new Mexican kitchen and tequila bar in the old Cucina 24 space.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "twisted-laurel",
+   "name": "Twisted Laurel",
+   "cuisine": "Pizza, comfort food",
+   "area": "Downtown",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/twisted-laurel-downtown-asheville",
+   "site": "https://www.twistedlaurel.com",
+   "address": "130 College St",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Kid-friendly"
+   ],
+   "blurb": "Crowd-pleasing pizzas, bowls and sandwiches. Also in Weaverville.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "rosetta-s-kitchen",
+   "name": "Rosetta's Kitchen",
+   "cuisine": "Vegetarian, vegan",
+   "area": "Downtown",
+   "price": 1,
+   "res": "walkin",
+   "site": "https://www.rosettaskitchen.com",
+   "address": "116 N Lexington Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Vegetarian-friendly",
+    "Casual",
+    "Late night",
+    "Local favorite"
+   ],
+   "blurb": "Vegan institution for gravy-smothered comfort food, with a kombucha bar.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "birdie-s-pizza",
+   "name": "Birdie's Pizza",
+   "cuisine": "New York-style pizza",
+   "area": "Downtown",
+   "price": 1,
+   "res": "walkin",
+   "address": "27 Biltmore Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Late night"
+   ],
+   "blurb": "Sourdough New York slices and square pies, open from lunch until late.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "early-girl-eatery",
+   "name": "Early Girl Eatery",
+   "cuisine": "Southern",
+   "area": "Downtown",
+   "price": 2,
+   "res": "phone",
+   "site": "https://www.earlygirleatery.com",
+   "address": "8 Wall St",
+   "meals": [
+    "brunch",
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Brunch",
+    "Casual",
+    "Local favorite",
+    "Kid-friendly"
+   ],
+   "blurb": "Classic biscuits-and-grits brunch on Wall St. Also on Hendersonville Rd.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "white-duck-taco-shop",
+   "name": "White Duck Taco Shop",
+   "cuisine": "Tacos",
+   "area": "Downtown",
+   "price": 1,
+   "res": "walkin",
+   "site": "https://whiteducktacoshop.com",
+   "address": "12 Biltmore Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Kid-friendly"
+   ],
+   "blurb": "Inventive global tacos. An easy cheap bite between downtown stops.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "pack-s-tavern",
+   "name": "Pack's Tavern",
+   "cuisine": "American pub",
+   "area": "Downtown",
+   "price": 2,
+   "res": "walkin",
+   "address": "20 S Spruce St",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Late night",
+    "Patio"
+   ],
+   "blurb": "Historic-building tavern off Pack Square with pub food and a busy patio.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "mountain-madre",
+   "name": "Mountain Madre",
+   "cuisine": "Mexican, agave bar",
+   "area": "Downtown",
+   "price": 2,
+   "res": "phone",
+   "site": "https://www.mountainmadreavl.com/",
+   "address": "13 W Walnut St",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Cocktails",
+    "Casual"
+   ],
+   "blurb": "Local-sourced Mexican and a deep agave list. Second location on Merrimon.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "sovereign-remedies",
+   "name": "Sovereign Remedies",
+   "cuisine": "Modern American, cocktails",
+   "area": "Downtown",
+   "price": 3,
+   "res": "phone",
+   "site": "https://www.sovereignremedies.com",
+   "address": "29 N Market St",
+   "meals": [
+    "brunch",
+    "dinner"
+   ],
+   "tags": [
+    "Cocktails",
+    "Date night"
+   ],
+   "blurb": "Apothecary-style cocktail den with a serious seasonal kitchen.",
+   "check": true,
+   "added": "2026-12-18"
+  },
+  {
+   "id": "chai-pani",
+   "name": "Chai Pani",
+   "cuisine": "Indian street food",
+   "area": "South Slope",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://www.chaipani.com/",
+   "address": "32 Banks Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Vegetarian-friendly",
+    "Local favorite",
+    "James Beard"
+   ],
+   "blurb": "Beard-winning Indian street food in a bigger Banks Ave home. Waitlist only.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "little-chango",
+   "name": "Little Chango",
+   "cuisine": "Latin American, arepas",
+   "area": "South Slope",
+   "price": 1,
+   "res": "walkin",
+   "site": "https://www.littlechango.com/",
+   "address": "134 Coxe Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Patio",
+    "Local favorite"
+   ],
+   "blurb": "Counter-service arepas and rice bowls. Cheap, cheerful and a Michelin Bib Gourmand.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "xico",
+   "name": "Xico",
+   "cuisine": "Wood-fired Mexican",
+   "area": "South Slope",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/xico-asheville",
+   "site": "https://www.xicoasheville.com/",
+   "address": "175 Biltmore Ave",
+   "meals": [
+    "dinner",
+    "brunch"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails",
+    "Brunch"
+   ],
+   "blurb": "Fire-driven Mexican and seafood with a hidden taco speakeasy. Opened late 2025.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "good-hot-fish",
+   "name": "Good Hot Fish",
+   "cuisine": "Southern fish fry",
+   "area": "South Slope",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://goodhotfish.com",
+   "address": "10 Buxton Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Local favorite",
+    "James Beard",
+    "Patio"
+   ],
+   "blurb": "Ashleigh Shanti's cornmeal-fried catfish and Black Appalachian sides. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "mother",
+   "name": "Mother",
+   "cuisine": "Sourdough café, wine",
+   "area": "South Slope",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://www.motheravl.com/",
+   "address": "244 Short Coxe Ave",
+   "meals": [
+    "brunch",
+    "lunch"
+   ],
+   "tags": [
+    "Casual",
+    "Local favorite",
+    "Patio",
+    "Vegetarian-friendly"
+   ],
+   "blurb": "Garage-turned-bakery with a sourdough daytime menu and wine. Michelin Bib. No cards.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "addissae",
+   "name": "Addissae",
+   "cuisine": "Ethiopian",
+   "area": "South Slope",
+   "price": 2,
+   "res": "phone",
+   "site": "https://addissae.com/",
+   "address": "48 Commerce St",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Vegetarian-friendly",
+    "Casual"
+   ],
+   "blurb": "Spice-forward stews on house-made injera. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "asheville-brewing-co",
+   "name": "Asheville Brewing Co.",
+   "cuisine": "Brewpub pizza, burgers",
+   "area": "South Slope",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://www.ashevillebrewing.com/location/downtown/",
+   "address": "77 Coxe Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Kid-friendly",
+    "Patio"
+   ],
+   "blurb": "Thirty-year-old local brewery known for its pizza. Dog-friendly patio.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "wicked-weed-brewpub",
+   "name": "Wicked Weed Brewpub",
+   "cuisine": "Gastropub",
+   "area": "South Slope",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://www.wickedweedbrewing.com/location/brewpub/",
+   "address": "91 Biltmore Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Kid-friendly",
+    "Patio"
+   ],
+   "blurb": "Upstairs gastropub with a downstairs beer garden. No reservations.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "la-pizza-party",
+   "name": "La Pizza Party",
+   "cuisine": "Pizza",
+   "area": "South Slope",
+   "price": 2,
+   "res": "walkin",
+   "address": "39 Banks Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Late night"
+   ],
+   "blurb": "Pizza-and-nightlife spot from the team behind several local Mexican restaurants.",
+   "check": true,
+   "added": "2026-12-18"
+  },
+  {
+   "id": "eggs-rancheros-kitchen",
+   "name": "Eggs Rancheros Kitchen",
+   "cuisine": "Mexican breakfast",
+   "area": "South Slope",
+   "price": 1,
+   "res": "walkin",
+   "address": "224 Biltmore Ave",
+   "meals": [
+    "brunch",
+    "lunch"
+   ],
+   "tags": [
+    "Casual"
+   ],
+   "blurb": "Mexican-inspired breakfast and lunch near McCormick Field.",
+   "check": true,
+   "added": "2026-12-18"
+  },
+  {
+   "id": "golden-hour",
+   "name": "Golden Hour",
+   "cuisine": "Wood-fired Southern",
+   "area": "River Arts District",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/golden-hour-asheville",
+   "site": "https://www.goldenhouravl.com/",
+   "address": "95 Roberts St",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails"
+   ],
+   "blurb": "Live-fire Appalachian cooking in a 1923 cereal factory by the river. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "the-bull-and-beggar",
+   "name": "The Bull & Beggar",
+   "cuisine": "European, Southern",
+   "area": "River Arts District",
+   "price": 4,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/avl/the-bull-and-beggar",
+   "site": "https://www.thebullandbeggar.com/",
+   "address": "37 Paynes Way",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails",
+    "Local favorite"
+   ],
+   "blurb": "Moody riverside dining room, rebuilt after Helene. Resy opens tables 60 days out.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "crusco",
+   "name": "Crusco",
+   "cuisine": "Seasonal Italian",
+   "area": "River Arts District",
+   "price": 3,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/crusco",
+   "site": "https://www.restaurantcrusco.com/",
+   "address": "348 Depot St",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails"
+   ],
+   "blurb": "Cucina 24 alumni cooking seasonal Italian in the old Vivian space. Wed to Sun.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "piccolina",
+   "name": "Piccolina",
+   "cuisine": "Italian",
+   "area": "River Arts District",
+   "price": 2,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/piccolina-asheville",
+   "site": "https://www.piccolinaavl.com",
+   "address": "375 Depot St",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Casual"
+   ],
+   "blurb": "22 seats: sandwiches and pizza at lunch, handmade pasta for weekend dinners.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "baby-bull",
+   "name": "Baby Bull",
+   "cuisine": "Burgers",
+   "area": "River Arts District",
+   "price": 2,
+   "res": "walkin",
+   "address": "1 Roberts St",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Patio",
+    "Local favorite"
+   ],
+   "blurb": "Bull & Beggar's walk-up sibling for burgers, fries and lobster rolls.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "all-souls-pizza",
+   "name": "All Souls Pizza",
+   "cuisine": "Wood-fired pizza",
+   "area": "River Arts District",
+   "price": 2,
+   "res": "walkin",
+   "address": "175 Clingman Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Local favorite",
+    "Kid-friendly"
+   ],
+   "blurb": "Seasonal wood-fired pies made with house-milled flour.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "guajiro",
+   "name": "Guajiro",
+   "cuisine": "Cuban",
+   "area": "River Arts District",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://www.guajiroasheville.com",
+   "address": "122 Riverside Dr",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Patio"
+   ],
+   "blurb": "Cuban comfort food from a former food truck, now in the Cotton Mill.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "butterpunk",
+   "name": "ButterPunk",
+   "cuisine": "Biscuits, bakery",
+   "area": "River Arts District",
+   "price": 1,
+   "res": "walkin",
+   "address": "372 Depot St",
+   "meals": [
+    "brunch",
+    "lunch"
+   ],
+   "tags": [
+    "Casual"
+   ],
+   "blurb": "Pink, leopard-print biscuit shop with soufflé-egg sandwiches.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "grey-eagle-taqueria",
+   "name": "Grey Eagle Taqueria",
+   "cuisine": "Tacos",
+   "area": "River Arts District",
+   "price": 1,
+   "res": "walkin",
+   "site": "https://greyeagletaqueria.com/",
+   "address": "185 Clingman Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Vegetarian-friendly"
+   ],
+   "blurb": "From-scratch tacos inside the Grey Eagle music hall.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "jargon",
+   "name": "Jargon",
+   "cuisine": "Modern American",
+   "area": "West Asheville",
+   "price": 3,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/jargon",
+   "site": "https://jargonrestaurant.com/",
+   "address": "715 Haywood Rd",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails",
+    "Local favorite"
+   ],
+   "blurb": "Intimate, art-filled room with an inventive seasonal menu.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "the-admiral",
+   "name": "The Admiral",
+   "cuisine": "Seasonal American",
+   "area": "West Asheville",
+   "price": 3,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/the-admiral",
+   "site": "https://www.theadmiralasheville.com/",
+   "address": "400 Haywood Rd",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails",
+    "Local favorite"
+   ],
+   "blurb": "Cinderblock dive outside, chef-driven plates inside. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "leo-s-house-of-thirst",
+   "name": "Leo's House of Thirst",
+   "cuisine": "Wine bistro",
+   "area": "West Asheville",
+   "price": 2,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/leos-house-of-thirst",
+   "site": "https://www.leosavl.com/",
+   "address": "1055 Haywood Rd",
+   "meals": [
+    "dinner",
+    "brunch"
+   ],
+   "tags": [
+    "Date night",
+    "Patio",
+    "Brunch",
+    "Cocktails"
+   ],
+   "blurb": "Cozy wine bar with oysters, crudo and pasta, plus weekend brunch. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "neng-jr-s",
+   "name": "Neng Jr.'s",
+   "cuisine": "Filipino",
+   "area": "West Asheville",
+   "price": 3,
+   "res": "tock",
+   "resUrl": "https://www.exploretock.com/neng-jrs-asheville/",
+   "site": "https://nengjrs.com",
+   "address": "701 Haywood Rd",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Local favorite"
+   ],
+   "blurb": "Tiny, much-praised Filipino spot. Tock opens 14 days out, parties of 4 or fewer.",
+   "check": true,
+   "added": "2026-12-18"
+  },
+  {
+   "id": "sunny-point-cafe",
+   "name": "Sunny Point Café",
+   "cuisine": "Southern breakfast",
+   "area": "West Asheville",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://www.sunnypointcafe.com/",
+   "address": "626 Haywood Rd",
+   "meals": [
+    "brunch",
+    "lunch"
+   ],
+   "tags": [
+    "Brunch",
+    "Patio",
+    "Local favorite",
+    "Vegetarian-friendly"
+   ],
+   "blurb": "Garden-to-table breakfast institution since 2003. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "biscuit-head",
+   "name": "Biscuit Head",
+   "cuisine": "Southern biscuits",
+   "area": "West Asheville",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://biscuitheads.com/",
+   "address": "733 Haywood Rd",
+   "meals": [
+    "brunch"
+   ],
+   "tags": [
+    "Brunch",
+    "Casual",
+    "Kid-friendly"
+   ],
+   "blurb": "Fist-sized cathead biscuits with a self-serve jam bar.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "hail-mary",
+   "name": "Hail Mary",
+   "cuisine": "Comfort food, cocktails",
+   "area": "West Asheville",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://hailmaryavl.com",
+   "address": "575 Haywood Rd",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Late night",
+    "Cocktails",
+    "Patio"
+   ],
+   "blurb": "Ex-Tastee Diner crew doing burgers, sandwiches and playful cocktails.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "haywood-common",
+   "name": "Haywood Common",
+   "cuisine": "New American",
+   "area": "West Asheville",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://haywoodcommon.com/",
+   "address": "507 Haywood Rd",
+   "meals": [
+    "brunch",
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Brunch",
+    "Vegetarian-friendly"
+   ],
+   "blurb": "Restaurant, bar and market with a vegan menu and weekend brunch.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "rocky-s-hot-chicken-shack",
+   "name": "Rocky's Hot Chicken Shack",
+   "cuisine": "Nashville hot chicken",
+   "area": "West Asheville",
+   "price": 1,
+   "res": "walkin",
+   "site": "https://www.rockyshotchickenshack.com/",
+   "address": "1455 Patton Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Kid-friendly",
+    "Local favorite"
+   ],
+   "blurb": "Fried-to-order hot chicken from mild to extra hot, with soul-food sides.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "ritrovo",
+   "name": "Ritrovo",
+   "cuisine": "Italian pizzeria",
+   "area": "West Asheville",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://ritrovoavl.com",
+   "address": "70 Westgate Pkwy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Kid-friendly"
+   ],
+   "blurb": "Gemelli's casual pizza, calzone and pasta spot in the old Gemelli space.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "taco-billy",
+   "name": "Taco Billy",
+   "cuisine": "Breakfast tacos",
+   "area": "West Asheville",
+   "price": 1,
+   "res": "walkin",
+   "address": "201 Haywood Rd",
+   "meals": [
+    "brunch",
+    "lunch"
+   ],
+   "tags": [
+    "Casual",
+    "Brunch",
+    "Local favorite"
+   ],
+   "blurb": "Colorful counter for breakfast and lunch tacos. Opens 8am Tue to Sun.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "jettie-rae-s-oyster-house",
+   "name": "Jettie Rae's Oyster House",
+   "cuisine": "Seafood, oyster bar",
+   "area": "North Asheville",
+   "price": 2,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/avl/jettie-raes-oyster-house",
+   "site": "https://www.jettieraes.com",
+   "address": "143 Charlotte St",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails",
+    "Local favorite"
+   ],
+   "blurb": "Raw bar, seafood plates and good cocktails in a warm Charlotte St room.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "plant",
+   "name": "Plant",
+   "cuisine": "Vegan fine dining",
+   "area": "North Asheville",
+   "price": 3,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/avl/plant-asheville",
+   "site": "https://plantisfood.com",
+   "address": "165 Merrimon Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Vegetarian-friendly",
+    "Local favorite"
+   ],
+   "blurb": "Upscale all-vegan dinners with house-made cheeses. Meat eaters leave happy too.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "tall-john-s",
+   "name": "Tall John's",
+   "cuisine": "New American",
+   "area": "North Asheville",
+   "price": 2,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/tall-johns",
+   "site": "https://www.talljohns.com",
+   "address": "152 Montford Ave",
+   "meals": [
+    "dinner",
+    "brunch"
+   ],
+   "tags": [
+    "Date night",
+    "Brunch",
+    "Cocktails",
+    "Local favorite"
+   ],
+   "blurb": "Montford neighborhood spot, Michelin Recommended. Get the burger and the Caesar.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "all-day-darling",
+   "name": "All Day Darling",
+   "cuisine": "American café",
+   "area": "North Asheville",
+   "price": 1,
+   "res": "walkin",
+   "address": "102 Montford Ave",
+   "meals": [
+    "brunch",
+    "lunch"
+   ],
+   "tags": [
+    "Brunch",
+    "Casual",
+    "Local favorite"
+   ],
+   "blurb": "Bright Montford café built around breakfast and lunch. Michelin Recommended.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "nine-mile",
+   "name": "Nine Mile",
+   "cuisine": "Caribbean-spiced pasta",
+   "area": "North Asheville",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://ninemileasheville.com",
+   "address": "233 Montford Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Vegetarian-friendly",
+    "Local favorite"
+   ],
+   "blurb": "Jamaican-spiced pasta bowls in big portions. Also on Haywood Rd.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "mountain-madre-north",
+   "name": "Mountain Madre North",
+   "cuisine": "Mexican, agave bar",
+   "area": "North Asheville",
+   "price": 2,
+   "res": "site",
+   "resUrl": "https://tables.toasttab.com/restaurants/3168ce50-b670-4a22-b1fe-a467c9d2bef0/findTime",
+   "site": "https://north.mountainmadre.com",
+   "address": "791 Merrimon Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Cocktails",
+    "Casual",
+    "Patio"
+   ],
+   "blurb": "Second location of the downtown Mexican kitchen, in the old Avenue M space.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "luella-s-bar-b-que",
+   "name": "Luella's Bar-B-Que",
+   "cuisine": "Barbecue",
+   "area": "North Asheville",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://luellasbbq.com",
+   "address": "501 Merrimon Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Kid-friendly",
+    "Patio",
+    "Local favorite"
+   ],
+   "blurb": "Smoked brisket, ribs and local beer. Also in Biltmore Park.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "vinnie-s-neighborhood-italian",
+   "name": "Vinnie's Neighborhood Italian",
+   "cuisine": "Italian-American",
+   "area": "North Asheville",
+   "price": 2,
+   "res": "walkin",
+   "site": "https://www.vinniesitalian.com",
+   "address": "641 Merrimon Ave",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Kid-friendly",
+    "Local favorite"
+   ],
+   "blurb": "Red-sauce classics like chicken marsala and lasagna. No reservations.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "pho-real",
+   "name": "Pho Real",
+   "cuisine": "Vietnamese",
+   "area": "North Asheville",
+   "price": 1,
+   "res": "walkin",
+   "address": "640 Merrimon Ave",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Vegetarian-friendly"
+   ],
+   "blurb": "Casual pho and Vietnamese staples. An easy weeknight option.",
+   "check": true,
+   "added": "2026-12-18"
+  },
+  {
+   "id": "sunset-terrace",
+   "name": "Sunset Terrace",
+   "cuisine": "Steak, seafood",
+   "area": "North Asheville",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/sunset-terrace-omni-grove-park-inn-reservations-asheville",
+   "site": "https://www.omnihotels.com/hotels/asheville-grove-park/dining/sunset-terrace",
+   "address": "290 Macon Ave, Grove Park Inn",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Patio",
+    "Cocktails"
+   ],
+   "blurb": "Steaks and seafood on the Grove Park Inn terrace with big sunset views.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "vue-1913",
+   "name": "Vue 1913",
+   "cuisine": "French-American fine dining",
+   "area": "North Asheville",
+   "price": 4,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/vue-1913-omni-grove-park-inn",
+   "site": "https://www.omnihotels.com/hotels/asheville-grove-park/dining/vue-1913",
+   "address": "290 Macon Ave, Grove Park Inn",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night"
+   ],
+   "blurb": "The Grove Park Inn's formal room, with a deep French wine cellar. Wed to Sun.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "edison",
+   "name": "Edison",
+   "cuisine": "Southern, craft beer",
+   "area": "North Asheville",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/edison-omni-grove-park-inn",
+   "site": "https://www.omnihotels.com/hotels/asheville-grove-park/dining/edison",
+   "address": "290 Macon Ave, Grove Park Inn",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Patio",
+    "Cocktails",
+    "Casual"
+   ],
+   "blurb": "Grove Park Inn's relaxed spot for local beer, bourbon and Southern plates.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "copper-crown",
+   "name": "Copper Crown",
+   "cuisine": "Southern small plates",
+   "area": "East Asheville",
+   "price": 2,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/copper-crown",
+   "site": "https://coppercrownavl.com",
+   "address": "1011 Tunnel Rd",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Patio",
+    "Local favorite"
+   ],
+   "blurb": "East Asheville favorite for seasonal small plates and burgers, with a heated patio.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "rendezvous",
+   "name": "RendezVous",
+   "cuisine": "French bistro",
+   "area": "East Asheville",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/restref/client/?restref=1293079",
+   "site": "https://www.ashevillerendezvous.com",
+   "address": "184 New Haw Creek Rd",
+   "meals": [
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Local favorite"
+   ],
+   "blurb": "Cozy French comfort food tucked in the woods of Haw Creek.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "filo-pastries-and-post-70",
+   "name": "Filo Pastries & Post 70",
+   "cuisine": "Greek bakery, small plates",
+   "area": "East Asheville",
+   "price": 2,
+   "res": "phone",
+   "site": "https://filopost70.com",
+   "address": "1155 Tunnel Rd",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Cocktails",
+    "Patio",
+    "Casual"
+   ],
+   "blurb": "European bakery by day, small-plates cocktail bar Wed to Sat nights.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "corner-kitchen",
+   "name": "Corner Kitchen",
+   "cuisine": "Southern farm-to-table",
+   "area": "Biltmore Village",
+   "price": 3,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/avl/corner-kitchen",
+   "site": "https://thecornerkitchen.com",
+   "address": "3 Boston Way",
+   "meals": [
+    "brunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Brunch",
+    "Local favorite"
+   ],
+   "blurb": "Beloved Biltmore Village cottage restaurant, rebuilt after Helene.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "gemelli",
+   "name": "Gemelli",
+   "cuisine": "Italian, fresh pasta",
+   "area": "Biltmore Village",
+   "price": 3,
+   "res": "resy",
+   "resUrl": "https://resy.com/cities/asheville-nc/venues/gemelli",
+   "site": "https://gemelli.restaurant",
+   "address": "28 Hendersonville Rd",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Cocktails"
+   ],
+   "blurb": "Fresh pasta and old-world wines in a historic building. Moved here in April 2026.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "red-stag-grill",
+   "name": "Red Stag Grill",
+   "cuisine": "American grill",
+   "area": "Biltmore Village",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/red-stag-grill-at-grand-bohemian-hotel-asheville",
+   "site": "https://www.redstaggrill.com",
+   "address": "11 Boston Way",
+   "meals": [
+    "brunch",
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Brunch",
+    "Cocktails"
+   ],
+   "blurb": "Lodge-style hotel restaurant with steaks and game.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "cedric-s-tavern",
+   "name": "Cedric's Tavern",
+   "cuisine": "British-style pub",
+   "area": "Biltmore Village",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/cedrics-tavern-biltmore-estate",
+   "address": "Antler Hill Village, Biltmore Estate",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Patio"
+   ],
+   "blurb": "Pub food at Antler Hill. Needs an estate ticket or pass, so pair it with a visit.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "fork-lore",
+   "name": "Fork Lore",
+   "cuisine": "New American",
+   "area": "South Asheville",
+   "price": 2,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/fork-lore-storied-food-and-spirits-asheville",
+   "site": "https://www.forkloreasheville.com",
+   "address": "43 Town Square Blvd",
+   "meals": [
+    "brunch",
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Brunch",
+    "Casual",
+    "Cocktails"
+   ],
+   "blurb": "All-day restaurant in the Biltmore Park Hilton. Dependable for brunch.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "taqueria-munoz",
+   "name": "Taqueria Muñoz",
+   "cuisine": "Taqueria",
+   "area": "South Asheville",
+   "price": 1,
+   "res": "walkin",
+   "address": "400 Hendersonville Rd",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Local favorite"
+   ],
+   "blurb": "Cheap, excellent tacos from a former food-truck favorite.",
+   "check": true,
+   "added": "2026-12-18"
+  },
+  {
+   "id": "abeja-s-house-cafe",
+   "name": "Abeja's House Cafe",
+   "cuisine": "Latin breakfast",
+   "area": "South Asheville",
+   "price": 1,
+   "res": "walkin",
+   "address": "1550 Hendersonville Rd",
+   "meals": [
+    "brunch",
+    "lunch"
+   ],
+   "tags": [
+    "Brunch",
+    "Casual"
+   ],
+   "blurb": "Strip-mall gem for chorizo omelets and Mexican scrambles. Until 3pm.",
+   "check": true,
+   "added": "2026-12-18"
+  },
+  {
+   "id": "asheville-sushi-and-hibachi",
+   "name": "Asheville Sushi & Hibachi",
+   "cuisine": "Sushi",
+   "area": "South Asheville",
+   "price": 2,
+   "res": "phone",
+   "address": "1636 Hendersonville Rd",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual"
+   ],
+   "blurb": "Neighborhood sushi and hibachi that locals rate well.",
+   "check": true,
+   "added": "2026-12-18"
+  },
+  {
+   "id": "glass-onion",
+   "name": "Glass Onion",
+   "cuisine": "Italian, New American",
+   "area": "Weaverville",
+   "price": 3,
+   "res": "opentable",
+   "resUrl": "https://www.opentable.com/r/glass-onion-reservations-weaverville?restref=166801",
+   "site": "https://glassonionasheville.com",
+   "address": "18 N Main St, Weaverville",
+   "meals": [
+    "brunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Brunch"
+   ],
+   "blurb": "Weaverville's go-to date spot for house pasta, seafood and bourbon.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "stoney-knob-cafe",
+   "name": "Stoney Knob Cafe",
+   "cuisine": "Eclectic American, Greek",
+   "area": "Weaverville",
+   "price": 2,
+   "res": "phone",
+   "site": "https://www.stoneyknobcafe.com",
+   "address": "337 Merrimon Ave, Weaverville",
+   "meals": [
+    "brunch",
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Date night",
+    "Local favorite"
+   ],
+   "blurb": "Quirky roadside café, family-run for 45 years. Call ahead.",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "blue-mountain-pizza",
+   "name": "Blue Mountain Pizza",
+   "cuisine": "Pizza, brewpub",
+   "area": "Weaverville",
+   "price": 1,
+   "res": "walkin",
+   "address": "55 N Main St, Weaverville",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual",
+    "Kid-friendly"
+   ],
+   "blurb": "Hand-tossed pies and live music on Main St, Wed to Sun.",
+   "check": true,
+   "added": "2026-12-18"
+  }
+ ],
+ "visits": {},
+ "want": []
+}
