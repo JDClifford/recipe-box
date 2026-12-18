@@ -42,6 +42,7 @@ const ICON = {
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
   cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   alert: '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
 };
 const svg = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -201,6 +202,43 @@ function sorted(list) {
 }
 const filterCount = () => ui.areas.size + ui.prices.size + ui.meals.size + ui.vibes.size + (ui.book ? 1 : 0);
 
+/* ---------- logos ----------
+   Each restaurant's own site icon, loaded in the browser: first its apple-touch-icon,
+   then the icon Google keeps for the site. Anything too small to look sharp falls back
+   to the initial badge. Results are remembered per site so the list doesn't flicker. */
+const LOGO_KEY = 'eats.logos';
+const logoCache = (() => { try { return JSON.parse(localStorage.getItem(LOGO_KEY) || '{}'); } catch { return {}; } })();
+const hostOf = p => { try { return new URL(p.site).hostname; } catch { return ''; } };
+const logoSteps = h => [`https://${h}/apple-touch-icon.png`, `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=128`];
+const MIN_PX = [96, 64];
+function monoHtml(p, extra = '') {
+  const h = hostOf(p);
+  const ini = esc(p.name.replace(/^The /, '')[0]);
+  const cached = h ? logoCache[h] : '';
+  let img = '';
+  if (h && cached !== '') {
+    const src = cached || logoSteps(h)[0];
+    img = `<img class="logo${cached ? ' ok' : ''}" alt="" referrerpolicy="no-referrer" data-host="${esc(h)}" data-step="${cached ? 'c' : 0}" src="${esc(src)}">`;
+  }
+  return `<div class="mono ${extra}" style="--h:${hue(p.cuisine)}"><span>${ini}</span>${img}</div>`;
+}
+function saveLogo(h, v) { logoCache[h] = v; try { localStorage.setItem(LOGO_KEY, JSON.stringify(logoCache)); } catch {} }
+function logoNext(img) {
+  const h = img.dataset.host; const st = img.dataset.step;
+  const n = st === 'c' ? 0 : Number(st) + 1;
+  if (st === 'c') { delete logoCache[h]; }
+  const steps = logoSteps(h);
+  if (n >= steps.length) { img.remove(); saveLogo(h, ''); document.querySelectorAll(`img.logo[data-host="${CSS.escape(h)}"]`).forEach(x => x.remove()); return; }
+  img.dataset.step = n; img.src = steps[n];
+}
+document.addEventListener('load', e => {
+  const img = e.target; if (!(img instanceof HTMLImageElement) || !img.classList.contains('logo')) return;
+  const st = img.dataset.step; const min = st === 'c' ? 48 : MIN_PX[Number(st)];
+  if (img.naturalWidth < min) { logoNext(img); return; }
+  img.classList.add('ok'); if (st !== 'c') saveLogo(img.dataset.host, img.src);
+}, true);
+document.addEventListener('error', e => { const img = e.target; if (img instanceof HTMLImageElement && img.classList.contains('logo')) logoNext(img); }, true);
+
 /* ---------- render ---------- */
 function rowHtml(p) {
   const v = visit(p.id) || {};
@@ -208,7 +246,7 @@ function rowHtml(p) {
   const ratings = b ? `<div class="tags">${rPill('john', v.john?.r)}${rPill('breez', v.breez?.r)}</div>` : '';
   const wantMark = wanted(p.id) ? `<span class="heart on">${svg('heart', 'i sm')}</span>` : '';
   return `<button class="row" data-open="${esc(p.id)}">
-    <div class="mono" style="--h:${hue(p.cuisine)}">${esc(p.name.replace(/^The /, '')[0])}</div>
+    ${monoHtml(p)}
     <div class="rb">
       <h3>${esc(p.name)}</h3>
       <p class="meta">${esc(p.cuisine)} · ${esc(p.area)}</p>
@@ -288,6 +326,11 @@ function mapUrl(p) {
   return `https://maps.apple.com/?q=${encodeURIComponent(p.name)}&address=${encodeURIComponent(where)}`;
 }
 
+function googleUrl(p) {
+  const where = /Weaverville/.test(p.address) ? `${p.address}, NC` : `${p.address}, Asheville, NC`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ', ' + where)}`;
+}
+
 function raterHtml(person, v) {
   const r = v?.[person]?.r; const s = scaleOf(r); const me = getMe() === person;
   return `<div class="rater"><div class="who"><span>${PEOPLE[person]}${me ? '<em>You</em>' : ''}</span><span class="lab" style="--c:${s ? s.c : 'var(--faint)'}">${s ? esc(s.label) : 'Not rated yet'}</span></div>
@@ -306,11 +349,12 @@ function openPlace(id, keepScroll) {
   const acts = [];
   if (book && r.book) acts.push(`<a class="btn ${p.res === 'resy' ? 'resy' : 'pri'} wide" href="${esc(book)}" target="_blank" rel="noopener">${svg('cal')}${esc(r.book)}</a>`);
   acts.push(`<a class="btn" href="${esc(mapUrl(p))}" target="_blank" rel="noopener">${svg('map')}Directions</a>`);
+  acts.push(`<a class="btn" href="${esc(googleUrl(p))}" target="_blank" rel="noopener">${svg('star')}Google reviews</a>`);
   if (site) acts.push(`<a class="btn" href="${esc(site)}" target="_blank" rel="noopener">${svg('link')}Website</a>`);
-  acts.push(`<button class="btn ${site ? 'wide' : ''}" data-act="want">${wanted(id) ? `<span class="heart on">${svg('heart')}</span>On our want list` : `${svg('heart')}Want to try`}</button>`);
+  acts.push(`<button class="btn ${site ? '' : 'wide'}" data-act="want">${wanted(id) ? `<span class="heart on">${svg('heart')}</span>On our want list` : `${svg('heart')}Want to try`}</button>`);
   const pane = sheet(`
-    <div class="dname">${esc(p.name)}</div>
-    <div class="dmeta">${esc(p.cuisine)} · ${esc(p.area)} · ${priceHtml(p.price)}</div>
+    <div class="dhead">${monoHtml(p, 'lg')}<div><div class="dname">${esc(p.name)}</div>
+    <div class="dmeta">${esc(p.cuisine)} · ${esc(p.area)} · ${priceHtml(p.price)}</div></div></div>
     <div class="tags">${resBadge(p)}${(p.meals || []).map(m => `<span class="badge">${m[0].toUpperCase() + m.slice(1)}</span>`).join('')}${(p.tags || []).map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div>
     <p class="dblurb">${esc(p.blurb)}</p>
     ${p.check ? `<div class="note">${svg('alert', 'i sm')}<span>I found less recent proof this one is open. Check its hours before you drive over.</span></div>` : ''}
@@ -361,7 +405,7 @@ function openPick() {
   let last = null;
   const show = (p, rolling) => {
     pane.querySelector('#pc').className = 'pickcard' + (rolling ? ' rolling' : '');
-    pane.querySelector('#pc').innerHTML = `<div class="mono" style="--h:${hue(p.cuisine)}">${esc(p.name.replace(/^The /, '')[0])}</div>
+    pane.querySelector('#pc').innerHTML = `${monoHtml(p)}
       <div class="dname">${esc(p.name)}</div>
       <div class="dmeta">${esc(p.cuisine)} · ${esc(p.area)} · ${priceHtml(p.price)}</div>
       ${rolling ? '' : `<p class="dblurb">${esc(p.blurb)}</p>
