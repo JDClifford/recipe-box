@@ -1,9 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>logo check</title><pre id="o">checking…</pre>
-<script>
-(async()=>{const d=await (await fetch('data.json?t='+Date.now())).json();
-const steps=h=>[[`https://${h}/apple-touch-icon.png`,96],[`https://www.google.com/s2/favicons?domain=${h}&sz=128`,64]];
-const tryImg=(u,min)=>new Promise(r=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>r(i.naturalWidth>=min?i.naturalWidth:0);i.onerror=()=>r(0);setTimeout(()=>r(0),8000);i.src=u;});
-const rows=await Promise.all(d.places.map(async p=>{let h='';try{h=new URL(p.site).hostname}catch{};if(!h)return [p.name,'no site'];for(const [u,m] of steps(h)){const w=await tryImg(u,m);if(w)return [p.name,(u.includes('google')?'google ':'touch ')+w];}return [p.name,'none'];}));
-const ok=rows.filter(r=>/^(google|touch)/.test(r[1]));
-document.getElementById('o').textContent=`OK ${ok.length} of ${rows.length}\n`+rows.map(r=>r.join(': ')).join('\n');})();
-</script>
