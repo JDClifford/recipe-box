@@ -11,7 +11,7 @@ const SCALE = [
   { v: 2, label: 'One and done', sub: 'Glad I tried it, once was enough', c: 'var(--r2)', icon: 'check' },
   { v: 3, label: 'I’d go back', sub: 'Happy to return sometime', c: 'var(--r3)', icon: 'back' },
   { v: 4, label: 'Can’t wait', sub: 'A treat I’m already itching to repeat', c: 'var(--r4)', icon: 'heart' },
-  { v: 5, label: 'In the rotation', sub: 'An easy regular I could go to every week', c: 'var(--r5)', icon: 'loop' }
+  { v: 5, label: 'Hall of fame', sub: 'One of my all-time favorites', c: 'var(--r5)', icon: 'trophy' }
 ];
 const AREAS = ['Downtown', 'South Slope', 'River Arts District', 'West Asheville', 'North Asheville', 'East Asheville', 'Biltmore Village', 'South Asheville', 'Weaverville'];
 const RES = {
@@ -42,6 +42,7 @@ const ICON = {
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
   cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   alert: '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
   star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
 };
