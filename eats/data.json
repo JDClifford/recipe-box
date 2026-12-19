@@ -1801,8 +1801,42 @@
    "blurb": "Hand-tossed pies and live music on Main St, Wed to Sun.",
    "check": true,
    "added": "2026-12-18"
+  },
+  {
+   "id": "ferrara",
+   "name": "Ferrara",
+   "cuisine": "New York-style pizza, pasta",
+   "area": "West Asheville",
+   "price": 1,
+   "res": "walkin",
+   "site": "https://www.ferraraasheville.com/",
+   "address": "5 Regent Park Blvd, Suite 107",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "tags": [
+    "Casual"
+   ],
+   "blurb": "New York-style slices, whole pies and pasta off Regent Park Blvd. Open daily from 11.",
+   "added": "2026-12-18",
+   "addedBy": "john"
   }
  ],
- "visits": {},
+ "visits": {
+  "ferrara": {
+   "dates": [
+    "2026-12-18"
+   ],
+   "john": {
+    "r": 3,
+    "at": "2026-12-18"
+   },
+   "breez": {
+    "r": 1,
+    "at": "2026-12-18"
+   }
+  }
+ },
  "want": []
 }
