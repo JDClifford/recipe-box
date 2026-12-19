@@ -171,3 +171,11 @@ textarea.notes{width:100%;min-height:86px;resize:vertical;background:var(--card)
 .dhead{display:flex;gap:14px;align-items:center;margin:2px 0 4px}
 .dhead .dname{font-size:27px;margin:0 0 2px}
 .mono.lg{width:64px;height:64px;border-radius:17px;font-size:27px}
+
+.card.visit{margin-top:10px;padding:12px 14px}
+.vhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.vhead b{font-size:16px}
+.vhead .linkish{font-size:14px;font-weight:500;min-height:32px}
+.vf{display:block;margin-top:8px}
+.vf span{display:block;font-size:12.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.vf textarea{width:100%;min-height:44px;resize:vertical;background:var(--fill);border-radius:10px;padding:9px 11px;font-size:16px;line-height:1.35}

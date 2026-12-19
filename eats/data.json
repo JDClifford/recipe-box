@@ -1835,6 +1835,13 @@
    "breez": {
     "r": 1,
     "at": "2026-12-18"
+   },
+   "log": {
+    "2026-12-18": {
+     "john": "Pepperoni and mushroom pizza. They forgot the pepperoni.",
+     "breez": "White pizza. Bland.",
+     "note": "Cheese bread was good, and so was the standard pizza. The ranch isn't great."
+    }
    }
   }
  },

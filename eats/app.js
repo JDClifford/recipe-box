@@ -337,6 +337,12 @@ function raterHtml(person, v) {
     <div class="scale">${SCALE.map(x => `<button style="--c:${x.c}" class="${r === x.v ? 'on' : ''}" data-rate="${person}|${x.v}" aria-label="${esc(x.label)}: ${esc(x.sub)}" aria-pressed="${r === x.v}">${svg(x.icon)}${esc(x.label)}</button>`).join('')}</div></div>`;
 }
 
+const LOGF = [['john', 'John had', 'What you ordered and how it was'], ['breez', 'Breez had', 'What you ordered and how it was'], ['note', 'Notes', 'Sides, service, anything else']];
+function visitCard(d, log) {
+  return `<div class="card visit"><div class="vhead"><b>${esc(fmtDate(d))}</b><button class="linkish danger" data-undate="${esc(d)}" aria-label="Remove the visit on ${esc(fmtDate(d))}">Remove</button></div>
+    ${LOGF.map(([k, label, ph]) => `<label class="vf"><span>${label}</span><textarea rows="2" data-vlog="${esc(d)}|${k}" placeholder="${ph}">${esc(log[k] || '')}</textarea></label>`).join('')}</div>`;
+}
+
 function openPlace(id, keepScroll) {
   const p = db.places.find(x => x.id === id); if (!p) return;
   openId = id;
@@ -368,16 +374,17 @@ function openPlace(id, keepScroll) {
     </div>
     <div class="sec">
       <h2>Visits</h2>
-      <div class="visits" style="margin-top:8px">
-        ${dates.map(d => `<span class="vdate">${esc(fmtDate(d))}<button data-undate="${esc(d)}" aria-label="Remove ${esc(fmtDate(d))}">${svg('x')}</button></span>`).join('')}
+      <p class="hint">${dates.length ? 'What each of you had and how it was, by visit.' : 'Add a visit to keep notes on what you ordered.'}</p>
+      ${dates.map(d => visitCard(d, v.log?.[d] || {})).join('')}
+      <div class="visits" style="margin-top:10px">
         ${dates.includes(today()) ? '' : `<button class="btn ${b ? '' : 'pri'}" data-act="wenttoday">${svg('check')}${b ? 'We went again today' : 'We went today'}</button>`}
-        <label class="linkish" style="position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 6px">Add a date<input type="date" id="adddate" max="${today()}" style="position:absolute;inset:0;opacity:0"></label>
+        <label class="linkish" style="position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 6px">Add an earlier visit<input type="date" id="adddate" max="${today()}" style="position:absolute;inset:0;opacity:0"></label>
       </div>
     </div>
     <div class="sec">
-      <h2>Notes</h2>
-      <p class="hint">What you ordered, what to get next time.</p>
-      <textarea class="notes" id="notes" placeholder="The hush puppies. Sit at the bar.">${esc(v.note || '')}</textarea>
+      <h2>Tips for next time</h2>
+      <p class="hint">Anything that holds for every visit: what to order, where to sit.</p>
+      <textarea class="notes" id="notes" placeholder="Get the cheese bread. Skip the ranch.">${esc(v.note || '')}</textarea>
     </div>
     <div class="sec" style="text-align:center"><button class="linkish danger" data-act="hide">Closed or not for us? Take it off the list</button></div>
   `, 'place');
@@ -539,7 +546,7 @@ document.addEventListener('click', e => {
     return;
   }
   const und = t.closest('[data-undate]');
-  if (und && openId) { const id = openId, d = und.dataset.undate; save(x => { const v = x.visits[id]; if (!v?.dates) return false; v.dates = v.dates.filter(y => y !== d); }, 'Remove visit date'); openPlace(id, true); return; }
+  if (und && openId) { const id = openId, d = und.dataset.undate; const lg = visit(id)?.log?.[d]; if (lg && Object.values(lg).some(Boolean) && !confirm(`Remove the ${fmtDate(d)} visit and its notes?`)) return; save(x => { const v = x.visits[id]; if (!v?.dates) return false; v.dates = v.dates.filter(y => y !== d); if (v.log) { delete v.log[d]; if (!Object.keys(v.log).length) delete v.log; } }, 'Remove visit'); openPlace(id, true); return; }
   const act = t.closest('[data-act]')?.dataset.act;
   if (!act) return;
   if (act === 'close') closeSheet();
@@ -561,6 +568,13 @@ document.addEventListener('click', e => {
     save(d => { const x = d.places.find(y => y.id === id); if (!x) return false; x.hidden = true; }, `Hide ${p.name}`);
     closeSheet(); toast(`${p.name} is off the list`);
   }
+});
+document.addEventListener('focusout', e => {
+  const ta = e.target; if (!ta.dataset?.vlog || !openId) return;
+  const id = openId; const [d, k] = ta.dataset.vlog.split('|'); const val = ta.value.trim();
+  if (val === (visit(id)?.log?.[d]?.[k] || '')) return;
+  const p = db.places.find(x => x.id === id);
+  save(x => { const v = (x.visits[id] ||= {}); v.log ||= {}; const e2 = (v.log[d] ||= {}); if (val) e2[k] = val; else delete e2[k]; if (!Object.keys(e2).length) delete v.log[d]; if (!Object.keys(v.log).length) delete v.log; }, `Visit notes for ${p.name}`).then(ok => ok && toast('Saved'));
 });
 document.addEventListener('input', e => { if (e.target.id === 'q') { ui.q = e.target.value; render(); } });
 document.addEventListener('change', e => { if (e.target.id === 'sort') { ui.sort = e.target.value; persistUi(); render(); } });
