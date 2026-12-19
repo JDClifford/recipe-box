@@ -7,11 +7,11 @@ const KEY = 'rb.key', ME = 'eats.me', THEME = 'rb.theme';
 const PEOPLE = { john: 'John', breez: 'Breez' };
 
 const SCALE = [
-  { v: 1, label: 'Hard pass', sub: 'Wouldn’t go back', c: 'var(--r1)', icon: 'x' },
-  { v: 2, label: 'One and done', sub: 'Glad we tried it, once was enough', c: 'var(--r2)', icon: 'check' },
-  { v: 3, label: 'We’d go back', sub: 'Happy to return sometime', c: 'var(--r3)', icon: 'back' },
-  { v: 4, label: 'Can’t wait', sub: 'Already plotting the next visit', c: 'var(--r4)', icon: 'heart' },
-  { v: 5, label: 'In the rotation', sub: 'Could go every week', c: 'var(--r5)', icon: 'loop' }
+  { v: 1, label: 'Hard pass', sub: 'I wouldn’t go back', c: 'var(--r1)', icon: 'x' },
+  { v: 2, label: 'One and done', sub: 'Glad I tried it, once was enough', c: 'var(--r2)', icon: 'check' },
+  { v: 3, label: 'I’d go back', sub: 'Happy to return sometime', c: 'var(--r3)', icon: 'back' },
+  { v: 4, label: 'Can’t wait', sub: 'A treat I’m already itching to repeat', c: 'var(--r4)', icon: 'heart' },
+  { v: 5, label: 'In the rotation', sub: 'An easy regular I could go to every week', c: 'var(--r5)', icon: 'loop' }
 ];
 const AREAS = ['Downtown', 'South Slope', 'River Arts District', 'West Asheville', 'North Asheville', 'East Asheville', 'Biltmore Village', 'South Asheville', 'Weaverville'];
 const RES = {
@@ -368,7 +368,7 @@ function openPlace(id, keepScroll) {
     <div class="acts">${acts.join('')}</div>
     <p class="sub">${esc(p.address)}</p>
     <div class="sec">
-      <h2>Would we go back?</h2>
+      <h2>Would you go back?</h2>
       <p class="hint">${b ? 'Each of you picks your own.' : 'Rate it once you’ve been. Each of you picks your own.'}</p>
       <div class="card">${raterHtml('john', v)}${raterHtml('breez', v)}</div>
     </div>
