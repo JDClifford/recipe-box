@@ -1128,6 +1128,320 @@
       "meals": [
         "Dinner"
       ]
+    },
+    {
+      "source": null,
+      "image": "",
+      "course": "Breakfast",
+      "meals": [
+        "Breakfast"
+      ],
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-22T15:35:54.432Z",
+      "id": "freezer-breakfast-burritos",
+      "title": "Freezer Breakfast Burritos",
+      "servings": 8,
+      "prepMin": 25,
+      "cookMin": 20,
+      "totalMin": 45,
+      "cuisine": "Tex-Mex",
+      "tags": [
+        "eggs",
+        "sausage",
+        "make-ahead",
+        "freezer"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "Filling",
+          "items": [
+            "1 lb breakfast sausage (or 8 slices cooked bacon, crumbled)",
+            "12 large eggs",
+            "¼ cup milk",
+            "½ tsp salt",
+            "¼ tsp black pepper",
+            "1 tbsp butter",
+            "2 cups frozen diced hash browns",
+            "2 cups shredded cheddar or Mexican-blend cheese"
+          ]
+        },
+        {
+          "name": "To wrap",
+          "items": [
+            "8 large (10-inch) flour tortillas",
+            "Salsa or hot sauce, for serving"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "Cook (Sunday)",
+          "steps": [
+            "Brown the sausage in a large skillet, breaking it up, about 8 minutes. Move it to a big bowl.",
+            "Crisp the hash browns in the same pan, about 10 minutes, and add them to the sausage.",
+            "Whisk the eggs with the milk, salt and pepper. Melt the butter over medium-low heat and scramble the eggs until just set, about 4 minutes. Let everything cool 10 minutes so the tortillas don’t get soggy."
+          ]
+        },
+        {
+          "name": "Wrap and freeze",
+          "steps": [
+            "Warm the tortillas in the microwave for 20 seconds so they fold without cracking.",
+            "Spoon eggs, sausage, potatoes and cheese down the middle of each one, fold in the sides and roll up tightly.",
+            "Wrap each burrito in foil or plastic wrap and freeze them together in a bag. They keep about 3 months."
+          ]
+        },
+        {
+          "name": "Reheat (any morning)",
+          "steps": [
+            "Unwrap, wrap in a damp paper towel and microwave 1 minute, flip, then 1 more minute. For a crisp outside, finish in a dry skillet about 2 minutes a side."
+          ]
+        }
+      ],
+      "notes": "Makes 8, enough for most of a week. Swap in black beans or sautéed peppers and onions for some of the sausage if you like.",
+      "difficulty": "Easy",
+      "difficultyDerived": true
+    },
+    {
+      "source": null,
+      "image": "",
+      "course": "Breakfast",
+      "meals": [
+        "Breakfast"
+      ],
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-22T15:35:54.432Z",
+      "id": "overnight-oats",
+      "title": "Overnight Oats",
+      "servings": 1,
+      "prepMin": 5,
+      "cookMin": 0,
+      "totalMin": 5,
+      "cuisine": "",
+      "tags": [
+        "oats",
+        "make-ahead",
+        "no-cook",
+        "yogurt"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "Base",
+          "items": [
+            "½ cup old-fashioned rolled oats",
+            "½ cup milk (any kind)",
+            "¼ cup plain Greek yogurt",
+            "1 tbsp chia seeds",
+            "1–2 tsp honey or maple syrup",
+            "Pinch of salt",
+            "¼ tsp vanilla (optional)"
+          ]
+        },
+        {
+          "name": "Toppings (pick one)",
+          "items": [
+            "½ cup berries",
+            "½ banana, sliced, plus 1 tbsp peanut butter",
+            "1 tbsp chopped nuts or granola"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "The night before",
+          "steps": [
+            "Stir the oats, milk, yogurt, chia, honey, salt and vanilla together in a jar or container.",
+            "Cover and refrigerate overnight, or at least 4 hours."
+          ]
+        },
+        {
+          "name": "In the morning",
+          "steps": [
+            "Stir, loosen with a splash of milk if it’s thick, and add your toppings. Eat it cold, or microwave about 1 minute if you’d rather have it warm."
+          ]
+        }
+      ],
+      "notes": "Needs to soak overnight (at least 4 hours). Make 3 or 4 jars on Sunday; they keep 4 days in the fridge.",
+      "difficulty": "Easy",
+      "difficultyDerived": true
+    },
+    {
+      "source": null,
+      "image": "",
+      "course": "Breakfast",
+      "meals": [
+        "Breakfast"
+      ],
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-22T15:35:54.432Z",
+      "id": "muffin-tin-egg-bites",
+      "title": "Muffin-Tin Egg Bites",
+      "servings": 4,
+      "prepMin": 10,
+      "cookMin": 22,
+      "totalMin": 32,
+      "cuisine": "",
+      "tags": [
+        "eggs",
+        "cheese",
+        "vegetables",
+        "make-ahead"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "10 large eggs",
+            "½ cup milk or cottage cheese",
+            "½ tsp salt",
+            "¼ tsp black pepper",
+            "1 cup shredded cheese (cheddar, Gruyère or feta)",
+            "1½ cups chopped vegetables (spinach, bell pepper, green onion or mushrooms)",
+            "½ cup cooked crumbled bacon or diced ham (optional)",
+            "Cooking spray"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Heat the oven to 350°F and spray a 12-cup muffin tin well, or use silicone or paper liners.",
+            "Divide the vegetables, cheese and any meat among the cups.",
+            "Whisk the eggs with the milk, salt and pepper and pour it over the fillings, about three-quarters full.",
+            "Bake 20–22 minutes, until puffed and set in the middle.",
+            "Cool 5 minutes, then run a knife around each one to lift it out."
+          ]
+        }
+      ],
+      "notes": "Makes 12. Keeps 4 days in the fridge; microwave about 30 seconds to reheat. Blending cottage cheese into the eggs makes them creamier.",
+      "difficulty": "Easy",
+      "difficultyDerived": true
+    },
+    {
+      "source": null,
+      "image": "",
+      "course": "Breakfast",
+      "meals": [
+        "Breakfast"
+      ],
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-22T15:35:54.432Z",
+      "id": "bagel-breakfast-sandwich",
+      "title": "Bagel Breakfast Sandwich",
+      "servings": 2,
+      "prepMin": 5,
+      "cookMin": 10,
+      "totalMin": 15,
+      "cuisine": "American",
+      "tags": [
+        "eggs",
+        "bagel",
+        "sausage",
+        "bacon",
+        "sandwich"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "2 bagels, split",
+            "2 large eggs",
+            "2 slices American or cheddar cheese",
+            "2 sausage patties or 4 slices bacon",
+            "1 tsp butter",
+            "Salt and pepper",
+            "Hot sauce or mayo (optional)"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Cook the sausage or bacon in a skillet over medium heat until browned and cooked through, about 4 minutes a side. Set it aside.",
+            "Toast the bagels.",
+            "Melt the butter in the skillet, crack in the eggs, season and break the yolks. Cook 2 minutes, flip, and lay a slice of cheese on each. Cover for 1 minute to melt.",
+            "Stack egg, cheese and meat on each bagel and add hot sauce or mayo if you like."
+          ]
+        }
+      ],
+      "notes": "",
+      "difficulty": "Easy",
+      "difficultyDerived": true
+    },
+    {
+      "source": null,
+      "image": "",
+      "course": "Breakfast",
+      "meals": [
+        "Breakfast"
+      ],
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-22T15:35:54.432Z",
+      "id": "greek-yogurt-bowl",
+      "title": "Greek Yogurt Bowl",
+      "servings": 1,
+      "prepMin": 3,
+      "cookMin": 0,
+      "totalMin": 3,
+      "cuisine": "",
+      "tags": [
+        "yogurt",
+        "granola",
+        "fruit",
+        "no-cook"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "1 cup plain Greek yogurt",
+            "⅓ cup granola",
+            "½ cup fruit (berries, banana or peaches)",
+            "1–2 tsp honey",
+            "1 tbsp nuts or seeds (optional)",
+            "Pinch of cinnamon (optional)"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "",
+          "steps": [
+            "Spoon the yogurt into a bowl.",
+            "Top with the fruit and nuts, drizzle with honey and add a pinch of cinnamon.",
+            "Add the granola right before you eat so it stays crunchy."
+          ]
+        }
+      ],
+      "notes": "",
+      "difficulty": "Easy",
+      "difficultyDerived": true
     }
   ]
 }
