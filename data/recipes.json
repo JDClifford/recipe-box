@@ -1442,6 +1442,86 @@
       "notes": "",
       "difficulty": "Easy",
       "difficultyDerived": true
+    },
+    {
+      "id": "garlic-parm-melting-cabbage",
+      "title": "Garlic Parm Melting Cabbage",
+      "source": {
+        "name": "A Facebook post"
+      },
+      "image": "",
+      "servings": 4,
+      "prepMin": 15,
+      "cookMin": 70,
+      "totalMin": 85,
+      "course": "Side",
+      "cuisine": "",
+      "tags": [
+        "cabbage",
+        "parmesan",
+        "garlic",
+        "vegetables",
+        "one-pan"
+      ],
+      "ingredientGroups": [
+        {
+          "name": "",
+          "items": [
+            "1 medium head green cabbage",
+            "4–6 tbsp olive oil",
+            "1 tsp salt",
+            "1 tsp black pepper",
+            "1 medium yellow onion, thinly sliced",
+            "8 garlic cloves, minced",
+            "2 tsp Italian seasoning",
+            "1 tsp crushed red pepper",
+            "2 oz cream cheese, softened",
+            "2 cups chicken broth",
+            "2 tsp cornstarch",
+            "2 tsp water",
+            "1 cup grated Parmesan",
+            "Chopped parsley, for garnish (optional)"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "name": "Sear",
+          "steps": [
+            "Heat the oven to 350°F. Cut the cabbage into thick wedges, leaving the core on so they hold together.",
+            "Heat the oil in a large oven-safe skillet until hot and brown the wedges well on both sides. Move them to a plate and season with the salt and pepper."
+          ]
+        },
+        {
+          "name": "Sauce",
+          "steps": [
+            "In the same skillet, cook the onion, garlic, Italian seasoning and red pepper until soft.",
+            "Stir in the cream cheese until smooth, then pour in the broth.",
+            "Stir the cornstarch into the water, add it to the pan and simmer until the sauce thickens a little. Stir in half the Parmesan."
+          ]
+        },
+        {
+          "name": "Bake",
+          "steps": [
+            "Nestle the wedges back into the sauce and bake about 50 minutes, flipping them once, until very tender.",
+            "Let it rest a few minutes, then top with the rest of the Parmesan and the parsley."
+          ]
+        }
+      ],
+      "notes": "From a recipe John saw shared on Facebook; the original poster wasn’t visible in the screenshot.",
+      "favorite": false,
+      "cooked": {
+        "count": 0,
+        "last": null
+      },
+      "addedBy": "John",
+      "addedAt": "2026-12-24T15:53:54.060Z",
+      "meals": [
+        "Sides",
+        "Dinner"
+      ],
+      "difficulty": "Medium",
+      "difficultyDerived": true
     }
   ]
 }
