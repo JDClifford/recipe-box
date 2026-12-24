@@ -1447,7 +1447,7 @@
       "id": "garlic-parm-melting-cabbage",
       "title": "Garlic Parm Melting Cabbage",
       "source": {
-        "name": "A Facebook post"
+        "name": "Facebook"
       },
       "image": "",
       "servings": 4,
@@ -1508,7 +1508,7 @@
           ]
         }
       ],
-      "notes": "From a recipe John saw shared on Facebook; the original poster wasn’t visible in the screenshot.",
+      "notes": "Shared on Facebook. The original poster’s name wasn’t in the screenshot.",
       "favorite": false,
       "cooked": {
         "count": 0,
